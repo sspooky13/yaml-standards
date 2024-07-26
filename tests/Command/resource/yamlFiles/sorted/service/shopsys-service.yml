@@ -2,15 +2,15 @@ imports:
     - { resource: services/*.yml }
 
 parameters:
-    faker.seed: 1234
-
     fp_js_form_validator.factory.class: YamlStandards\YamlStandardsFooBundle\Form\JsFormValidatorFactory
 
     knp_menu.factory_extension.routing.class: YamlStandards\YamlStandardsFooBundle\Model\AdminNavigation\RoutingExtension
 
-    prezent_doctrine_translatable.listener.class: YamlStandards\YamlStandardsFooBundle\Model\Localization\TranslatableListener
-
     yamlStandards.entity_extension.map: {}
+
+    yamlStandards.faker.seed: 1234
+
+    yamlStandards.prezent_doctrine_translatable.listener.class: YamlStandards\YamlStandardsFooBundle\Model\Localization\TranslatableListener
 
 services:
     _defaults:
@@ -18,7 +18,7 @@ services:
         autowire: true
         public: false
 
-    CommerceGuys\Intl\Currency\CurrencyRepositoryInterface:
+    YamlStandards\CommerceGuys\Intl\Currency\CurrencyRepositoryInterface:
         class: YamlStandards\YamlStandardsFooBundle\Model\Localization\IntlCurrencyRepository
 
     YamlStandards\Craue\FormFlowBundle\Storage\DataManager: '@yamlStandards.craue.form.flow.data_manager_default'
@@ -37,7 +37,7 @@ services:
 
     YamlStandards\Faker\Generator:
         calls:
-            - [seed, ['%faker.seed%']]
+            - [seed, ['%yamlStandards.faker.seed%']]
         factory: [YamlStandards\Faker\Factory, create]
 
     YamlStandards\Intervention\Image\ImageManager:

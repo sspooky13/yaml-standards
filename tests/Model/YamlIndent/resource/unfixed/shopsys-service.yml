@@ -4,8 +4,8 @@ imports:
 parameters:
   fp_js_form_validator.factory.class: YamlStandards\YamlStandardsFooBundle\Form\JsFormValidatorFactory
   knp_menu.factory_extension.routing.class: YamlStandards\YamlStandardsFooBundle\Model\AdminNavigation\RoutingExtension
-  prezent_doctrine_translatable.listener.class: YamlStandards\YamlStandardsFooBundle\Model\Localization\TranslatableListener
-  faker.seed: 1234
+  yamlStandards.prezent_doctrine_translatable.listener.class: YamlStandards\YamlStandardsFooBundle\Model\Localization\TranslatableListener
+  yamlStandards.faker.seed: 1234
   yamlStandards.entity_extension.map: {}
 
 services:
@@ -46,7 +46,7 @@ services:
     YamlStandards\Faker\Generator:
         factory: [YamlStandards\Faker\Factory, create]
         calls:
-            - [seed, ['%faker.seed%']]
+            - [seed, ['%yamlStandards.faker.seed%']]
 
     yamlStandards.fragment.handler:
         class: YamlStandards\YamlStandardsFooBundle\Component\HttpFoundation\FragmentHandler
@@ -454,7 +454,7 @@ services:
     YamlStandards\YamlStandardsFooBundle\Component\Localization\DateTimeFormatter:
         factory: ['@YamlStandards\YamlStandardsFooBundle\Model\Localization\CustomDateTimeFormatterFactory', create]
 
-    CommerceGuys\Intl\Currency\CurrencyRepositoryInterface:
+    YamlStandards\CommerceGuys\Intl\Currency\CurrencyRepositoryInterface:
         class: YamlStandards\YamlStandardsFooBundle\Model\Localization\IntlCurrencyRepository
 
     YamlStandards\YamlStandardsFooBundle\Model\Mail\MailerService:
