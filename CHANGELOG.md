@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+### Added
+- [#49] create new standard: YamlServiceArgument
+    - Check yaml service file defines arguments gradually or specifically
 
 ## [9.2.1]
 ### Fixed
@@ -303,6 +306,7 @@ patchesJson6902:
 [#69]: https://github.com/sspooky13/yaml-standards/issues/69
 [#64]: https://github.com/sspooky13/yaml-standards/issues/64
 [#55]: https://github.com/sspooky13/yaml-standards/issues/55
+[#49]: https://github.com/sspooky13/yaml-standards/issues/49
 [#46]: https://github.com/sspooky13/yaml-standards/issues/46
 [#35]: https://github.com/sspooky13/yaml-standards/pull/35
 [#32]: https://github.com/sspooky13/yaml-standards/pull/32
