@@ -8,6 +8,7 @@
 ### Fixed
 - [#88] fixed alphabetical standard cutting array item value containing double colon, e.g. `- !php/const Foo::BAR`
 - [#94] fixed indent standard requiring extra spaces after dash for tagged inline map, e.g. `- !tagged_locator { tag: 'foo' }`
+- [#95] fixed alphabetical standard duplicating array item when next item has more spaces after dash, e.g. `- foo` and `-   bar: baz`
 
 ## [9.2.1]
 ### Fixed
@@ -292,6 +293,7 @@ patchesJson6902:
 [@DavidOstrozlik]: https://github.com/DavidOstrozlik
 [@PetrHeinz]: https://github.com/PetrHeinz
 
+[#95]: https://github.com/sspooky13/yaml-standards/issues/95
 [#94]: https://github.com/sspooky13/yaml-standards/issues/94
 [#90]: https://github.com/sspooky13/yaml-standards/issues/90
 [#89]: https://github.com/sspooky13/yaml-standards/issues/89

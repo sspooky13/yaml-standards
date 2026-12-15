@@ -99,7 +99,7 @@ class YamlParserLineData
                     ($countOfCurrentRowWithDashIndents === 0 && (YamlService::isLineComment($prevLine) === false || YamlService::isLineNotBlank($prevLine)))
                 ) {
                     if ((YamlService::isLineStartOfArrayWithKeyAndValue(trim($currentLine)) && YamlService::isLineStartOfArrayWithKeyAndValue(trim($prevLine)) === false) ||
-                        (YamlService::isLineStartOfArrayWithKeyAndValue(trim($currentLine)) && YamlService::isLineStartOfArrayWithKeyAndValue(trim($prevLine)) && $countOfCurrentRowIndents !== $countOfPrevRowIndents)
+                        (YamlService::isLineStartOfArrayWithKeyAndValue(trim($currentLine)) && YamlService::isLineStartOfArrayWithKeyAndValue(trim($prevLine)) && $countOfCurrentRowIndents !== $countOfPrevRowIndents && YamlService::areLinesArraySiblings($currentLine, $prevLine) === false)
                         ) {
                         $lineKey = self::KEY_EMPTY_ARRAY . $key;
                         $this->parentKeys[] = $lineKey;
@@ -235,7 +235,7 @@ class YamlParserLineData
             $nextLineWithoutDash = str_replace('-', ' ', $nextLine);
             $countOfNextRowIndents = YamlService::rowIndentsOf($nextLineWithoutDash);
 
-            if ($countOfCurrentRowIndents < $countOfNextRowIndents) {
+            if ($countOfCurrentRowIndents < $countOfNextRowIndents && YamlService::areLinesArraySiblings($currentLine, $nextLine) === false) {
                 return $currentLine . self::KEY_COMMON_LINE . $key;
             }
         }
@@ -284,7 +284,7 @@ class YamlParserLineData
             $nextLine = $fileLines[$key + 1];
             $nextLineWithoutDash = str_replace('-', ' ', $nextLine);
             $countOfNextRowIndents = YamlService::rowIndentsOf($nextLineWithoutDash);
-            if ($countOfCurrentRowIndents < $countOfNextRowIndents) {
+            if ($countOfCurrentRowIndents < $countOfNextRowIndents && YamlService::areLinesArraySiblings($currentLine, $nextLine) === false) {
                 return [];
             }
         }

@@ -46,6 +46,13 @@ services:
         $defaultLocale: '%locale%'
         $locales: '%app_locales%'
 
+    YamlStandardsApp\Handler\TaggedHandler:
+        tags:
+            - 'yamlStandards.first_tag'
+            -   name: 'yamlStandards.second_tag'
+                priority: 10
+            -   'yamlStandards.third_tag'
+
     YamlStandardsApp\Logger\FileHandler:
         arguments:
             - !php/const YamlStandardsApp\Logger\Level::INFO

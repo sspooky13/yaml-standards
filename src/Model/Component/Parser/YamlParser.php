@@ -148,6 +148,7 @@ class YamlParser
         foreach ($yamlLines as $key => $yamlLine) {
             $yamlParserLineData = new YamlParserLineData($yamlLines, $key);
             $yamlLine = YamlParserService::addBlankLineIndentsByHisParent($yamlLines, $key);
+            $currentLine = $yamlLine;
             $currentLineWithoutDash = str_replace('-', ' ', $yamlLine);
             $countOfCurrentRowIndents = YamlService::rowIndentsOf($currentLineWithoutDash);
             while ($key > 0) {
@@ -167,7 +168,7 @@ class YamlParser
                 $key--;
                 $prevLine = $yamlLines[$key];
                 $prevLineWithoutDash = str_replace('-', ' ', $prevLine);
-                $countOfPrevRowIndents = YamlService::rowIndentsOf($prevLineWithoutDash);
+                $countOfPrevRowIndents = YamlService::areLinesArraySiblings($prevLine, $currentLine) ? $countOfCurrentRowIndents : YamlService::rowIndentsOf($prevLineWithoutDash);
 
                 // ignore comment line and empty line
                 if (YamlService::isLineBlank($prevLine) || YamlService::isLineComment($prevLine)) {
@@ -181,6 +182,7 @@ class YamlParser
                     $yamlParserLineData->addArrayKeyWithValueToSeparatedArray($yamlLines, $key);
 
                     $countOfCurrentRowIndents = $countOfPrevRowIndents; // it's parent, so we want to only higher from him
+                    $currentLine = $prevLine;
                 }
 
                 if ($countOfCurrentRowIndents === 0) {

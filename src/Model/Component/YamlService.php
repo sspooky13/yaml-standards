@@ -503,6 +503,25 @@ class YamlService
         return self::isKeyInStartOfString(preg_replace('~^(- +)*~', '', trim($line)));
     }
 
+    /**
+     * array items with dash in same column are siblings regardless of count of spaces after dash, e.g. "- foo" and "-   bar: baz"
+     *
+     * @param string $line
+     * @param string $otherLine
+     * @return bool
+     */
+    public static function areLinesArraySiblings(string $line, string $otherLine): bool
+    {
+        $trimmedLine = trim($line);
+        $trimmedOtherLine = trim($otherLine);
+
+        return self::hasLineDashOnStartOfLine($trimmedLine) &&
+            self::hasLineDashOnStartOfLine($trimmedOtherLine) &&
+            self::hasLineThreeDashesOnStartOfLine($trimmedLine) === false &&
+            self::hasLineThreeDashesOnStartOfLine($trimmedOtherLine) === false &&
+            self::rowIndentsOf($line) === self::rowIndentsOf($otherLine);
+    }
+
     private static function removeQuotationMarks(string $value)
     {
         return str_replace(['"', "'"], '', $value);
