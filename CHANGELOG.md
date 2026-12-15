@@ -5,6 +5,9 @@
 - [#49] create new standard: YamlServiceArgument
     - Check yaml service file defines arguments gradually or specifically
 
+### Fixed
+- [#88] fixed alphabetical standard cutting array item value containing double colon, e.g. `- !php/const Foo::BAR`
+
 ## [9.2.1]
 ### Fixed
 - [#90] fixed application when using Symfony 8 or higher, Thanks to [@bnowak] for report
@@ -290,6 +293,7 @@ patchesJson6902:
 
 [#90]: https://github.com/sspooky13/yaml-standards/issues/90
 [#89]: https://github.com/sspooky13/yaml-standards/issues/89
+[#88]: https://github.com/sspooky13/yaml-standards/issues/88
 [#86]: https://github.com/sspooky13/yaml-standards/issues/86
 [#84]: https://github.com/sspooky13/yaml-standards/pull/84
 [#83]: https://github.com/sspooky13/yaml-standards/issues/83

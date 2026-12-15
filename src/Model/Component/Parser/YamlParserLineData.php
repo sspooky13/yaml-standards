@@ -223,7 +223,8 @@ class YamlParserLineData
             return self::KEY_CURLY_BRACKETS . $key;
         }
 
-        [$lineKey] = explode(':', $currentLine);
+        $hasLineKey = YamlService::hasLineKey($currentLine);
+        [$lineKey] = $hasLineKey ? explode(':', $currentLine) : [$currentLine];
 
         /*
          * foo: ⬅
@@ -239,10 +240,10 @@ class YamlParserLineData
             }
         }
 
-        // don't add colon for line without colon, e.g.: "- [seed, ['%faker.seed%']]"
-        $colon = YamlService::hasLineColon($currentLine) ? ':' : '';
+        // don't add colon for line without key, e.g.: "- [seed, ['%faker.seed%']]" or "- !php/const Foo::BAR"
+        $colon = $hasLineKey ? ':' : '';
         // if line is array without key (e.g. "- 'something'") then line can be duplicated, so we need to distinguish them
-        $lineNumber = YamlService::hasLineDashOnStartOfLine(trim($currentLine)) && YamlService::hasLineColon($currentLine) === false ? self::KEY_ARRAY_WITHOUT_KEY . $key : '';
+        $lineNumber = YamlService::hasLineDashOnStartOfLine(trim($currentLine)) && $hasLineKey === false ? self::KEY_ARRAY_WITHOUT_KEY . $key : '';
 
         return $lineNumber . $lineKey . $colon . self::KEY_COMMON_LINE . $key;
     }
@@ -288,6 +289,6 @@ class YamlParserLineData
             }
         }
 
-        return YamlService::hasLineValue(trim($currentLine)) ? $explodedCurrentLine[1] : [];
+        return YamlService::hasLineKey($currentLine) && YamlService::hasLineValue(trim($currentLine)) ? $explodedCurrentLine[1] : [];
     }
 }

@@ -492,6 +492,17 @@ class YamlService
         return false;
     }
 
+    /**
+     * line has key, e.g. "foo: bar" or "- foo: bar", but not "- !php/const Foo::BAR" or "- http://example.com"
+     *
+     * @param string $line
+     * @return bool
+     */
+    public static function hasLineKey(string $line): bool
+    {
+        return self::isKeyInStartOfString(preg_replace('~^(- +)*~', '', trim($line)));
+    }
+
     private static function removeQuotationMarks(string $value)
     {
         return str_replace(['"', "'"], '', $value);
