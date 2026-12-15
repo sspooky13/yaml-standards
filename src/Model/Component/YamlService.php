@@ -132,14 +132,14 @@ class YamlService
     }
 
     /**
-     * value starting with key, e.g. 'foo: bar' or '"foo bar": baz'
+     * value starting with key, e.g. 'foo: bar' or '"foo bar": baz', but not tagged inline map, e.g. "!tagged_locator { tag: 'foo' }"
      *
      * @param string $value
      * @return bool
      */
     public static function isKeyInStartOfString(string $value): bool
     {
-        return (bool)preg_match('~^(' . Inline::REGEX_QUOTED_STRING . '|[^ \'"{\[].*?) *:(\s|$)~u', $value);
+        return (bool)preg_match('~^(?!!\S*\s+[{\[])(' . Inline::REGEX_QUOTED_STRING . '|[^ \'"{\[].*?) *:(\s|$)~u', $value);
     }
 
     /**
