@@ -1,0 +1,84 @@
+parameters:
+    database_host: localhost
+    database_name: mydb
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    YamlStandards\Model\YamlServiceArgument\resource\TestService\SimpleTestService:
+        arguments:
+            $param1: 'value1'
+            $param2: 'value2'
+            $param3: 123
+
+    YamlStandards\Model\YamlServiceArgument\resource\TestService\AnotherTestService:
+        arguments:
+            $service1: '@service.one'
+            $service2: '@service.two'
+            $service3: '@service.three'
+
+    # associative array passed as an argument value (flow map) - the fixer must not descend into it
+    YamlStandards\Model\YamlServiceArgument\resource\TestService\FlowMapTestService:
+        arguments:
+            $firstParameter: ~
+            $container: '@service_container'
+            $validatorMap: {
+                'Foo\FooValidator': 'service.foo_validator',
+                'Foo\BarValidator': 'service.bar_validator'
+            }
+
+    # associative array passed as an argument value (block map) - the fixer must not turn its keys into dashes
+    YamlStandards\Model\YamlServiceArgument\resource\TestService\BlockMapTestService:
+        arguments:
+            -
+                local: '@local_filesystem'
+                main: '@main_filesystem'
+
+    # only a subset of constructor parameters is named and it is not the leading one (the autowired ones come first) -
+    # such a set has no positional equivalent, so the fixer must leave it untouched in both gradually and specifically modes
+    YamlStandards\Model\YamlServiceArgument\resource\TestService\PartialArgumentsTestService:
+        arguments:
+            $manuallyWiredService: '@manually_wired.service'
+            $anotherManuallyWiredService: '@another_manually_wired.service'
+
+    # value containing "::" plus an inline comment - the fixer must keep the whole value intact when reformatting
+    YamlStandards\Model\YamlServiceArgument\resource\TestService\ConstantArgumentTestService:
+        arguments:
+            $hub: '@some.hub'
+            $level: !php/const YamlStandards\Model\YamlServiceArgument\resource\TestService\ConstantArgumentTestService::DEFAULT_LEVEL # keep this inline comment
+
+    # an argument whose value is a nested block sequence has no safe single-line form,
+    # so the fixer must leave the whole service untouched in both gradually and specifically modes
+    YamlStandards\Model\YamlServiceArgument\resource\TestService\NestedListArgumentTestService:
+        arguments:
+            $allClients: !tagged_iterator some.tag
+            $persistentClients:
+                - '@service.one'
+                - '@service.two'
+
+    # named arguments in a different order than the constructor and covering only its leading parameters (the rest is
+    # autowired) - gradually must emit them in the constructor order, otherwise values would land on wrong parameters
+    YamlStandards\Model\YamlServiceArgument\resource\TestService\LeadingArgumentsTestService:
+        arguments:
+            $cacheDir: '%cache_dir%'
+            $rootDir: '%root_dir%'
+
+    # named arguments in a different order than the constructor where one of them spans more lines - they cannot be
+    # safely reordered, so the fixer must leave the whole service untouched in both gradually and specifically modes
+    YamlStandards\Model\YamlServiceArgument\resource\TestService\UnorderedMultiLineArgumentsTestService:
+        arguments:
+            $mapping: {
+                first: 'one',
+                second: 'two'
+            }
+            $name: 'unordered'
+
+    # more positional arguments than named constructor parameters (the rest goes to a variadic parameter) - the extra
+    # values have no parameter name, so the fixer must leave the whole service untouched in both gradually and specifically modes
+    YamlStandards\Model\YamlServiceArgument\resource\TestService\VariadicArgumentsTestService:
+        arguments:
+            - 'variadic'
+            - '@first.handler'
+            - '@second.handler'
