@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+
+## [9.3.0]
 ### Added
 - [#49] create new standard: YamlServiceArgument
     - Check yaml service file defines arguments gradually or specifically
@@ -329,7 +331,8 @@ patchesJson6902:
 [#14]: https://github.com/sspooky13/yaml-standards/issues/14
 [#13]: https://github.com/sspooky13/yaml-standards/pull/13
 
-[Unreleased]: https://github.com/sspooky13/yaml-standards/compare/9.2.1...HEAD
+[Unreleased]: https://github.com/sspooky13/yaml-standards/compare/9.3.0...HEAD
+[9.3.0]: https://github.com/sspooky13/yaml-standards/compare/9.2.1...9.3.0
 [9.2.1]: https://github.com/sspooky13/yaml-standards/compare/9.2.0...9.2.1
 [9.2.0]: https://github.com/sspooky13/yaml-standards/compare/9.1.0...9.2.0
 [9.1.0]: https://github.com/sspooky13/yaml-standards/compare/9.0.0...9.1.0
