@@ -64,6 +64,11 @@ class YamlSortService
      */
     private static function sortArrayKeyWithUnderscoresAsFirst(array $yamlArrayData, array $prioritizedKeys): array
     {
+        // order of array items is significant (e.g. service arguments), so they are never sorted
+        if (self::isArrayOfItems($yamlArrayData)) {
+            return $yamlArrayData;
+        }
+
         $arrayWithUnderscoreKeys = array_filter($yamlArrayData, [YamlService::class, 'hasArrayKeyUnderscoreAsFirstCharacter'], ARRAY_FILTER_USE_KEY);
         $arrayWithOtherKeys = array_filter($yamlArrayData, [YamlService::class, 'hasNotArrayKeyUnderscoreAsFirstCharacter'], ARRAY_FILTER_USE_KEY);
 
@@ -144,6 +149,32 @@ class YamlSortService
         }
 
         return $arrayData;
+    }
+
+    /**
+     * array contains more items starting with dash, e.g.
+     * - foo
+     * - bar
+     *
+     * @param string[]|string[][] $yamlArrayData
+     * @return bool
+     */
+    private static function isArrayOfItems(array $yamlArrayData): bool
+    {
+        $countOfItems = 0;
+        foreach (array_keys($yamlArrayData) as $key) {
+            $key = (string)$key;
+            if (preg_match(YamlAlphabeticalDataFactory::REGEX_KEY_COMMENT_OR_EMPTY_LINE_WITH_NUMBER_AT_END, $key) === 1) {
+                continue;
+            }
+
+            $key = preg_replace(YamlAlphabeticalDataFactory::REGEX_KEY_ARRAY_WITHOUT_KEY_WITH_NUMBER_AT_END, '', $key);
+            if (preg_match(YamlAlphabeticalDataFactory::REGEX_KEY_DASH_WITH_NUMBER_AT_END, $key) === 1 || YamlService::hasLineDashOnStartOfLine(trim($key))) {
+                $countOfItems++;
+            }
+        }
+
+        return $countOfItems > 1;
     }
 
     /**

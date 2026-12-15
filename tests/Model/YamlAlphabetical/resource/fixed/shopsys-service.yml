@@ -146,8 +146,8 @@ services:
 
     YamlStandards\YamlStandardsFooBundle\Component\Error\ExceptionController:
         arguments:
-            - '%kernel.debug%'
             - '@twig'
+            - '%kernel.debug%'
 
     YamlStandards\YamlStandardsFooBundle\Component\Error\ExceptionListener:
         tags:
@@ -214,8 +214,8 @@ services:
 
     YamlStandards\YamlStandardsFooBundle\Component\Image\DirectoryStructureCreator:
         arguments:
-            - '%yamlStandards.domain_images_dir%'
             - '%yamlStandards.image_dir%'
+            - '%yamlStandards.domain_images_dir%'
 
     YamlStandards\YamlStandardsFooBundle\Component\Image\ImageDeleteDoctrineListener:
         tags:
@@ -235,8 +235,8 @@ services:
     YamlStandards\YamlStandardsFooBundle\Component\Javascript\Compiler\JsCompiler:
         arguments:
             -
-                - '@YamlStandards\YamlStandardsFooBundle\Component\Javascript\Compiler\Constant\JsConstantCompilerPass'
                 - '@YamlStandards\YamlStandardsFooBundle\Component\Javascript\Compiler\Translator\JsTranslatorCompilerPass'
+                - '@YamlStandards\YamlStandardsFooBundle\Component\Javascript\Compiler\Constant\JsConstantCompilerPass'
 
     YamlStandards\YamlStandardsFooBundle\Component\Javascript\Compiler\Translator\JsTranslatorCompilerPass: ~
 
@@ -305,8 +305,8 @@ services:
 
     YamlStandards\YamlStandardsFooBundle\Component\Translation\NormalizingExtractorManager:
         arguments:
-            - '@logger'
             - '@yamlStandards.jms_translation.extractor.file_extractor'
+            - '@logger'
 
     YamlStandards\YamlStandardsFooBundle\Component\Translation\PhpFileExtractor:
         factory: ['@YamlStandards\YamlStandardsFooBundle\Component\Translation\PhpFileExtractorFactory', create]
@@ -321,9 +321,9 @@ services:
 
     YamlStandards\YamlStandardsFooBundle\Component\Translation\Translator:
         arguments:
+            - '@YamlStandards\YamlStandardsFooBundle\Component\Translation\Translator.inner'
+            - '@YamlStandards\YamlStandardsFooBundle\Component\Translation\Translator.inner'
             - '@YamlStandards\Symfony\Component\Translation\IdentityTranslator'
-            - '@YamlStandards\YamlStandardsFooBundle\Component\Translation\Translator.inner'
-            - '@YamlStandards\YamlStandardsFooBundle\Component\Translation\Translator.inner'
         decorates: translator
 
     YamlStandards\YamlStandardsFooBundle\Component\Translation\TwigFileExtractor:
@@ -378,8 +378,8 @@ services:
 
     YamlStandards\YamlStandardsFooBundle\DataFixtures\Performance\OrderDataFixture:
         arguments:
-            - "%yamlStandards.performance_data.order.item_count_per_order%"
             - "%yamlStandards.performance_data.order.total_count%"
+            - "%yamlStandards.performance_data.order.item_count_per_order%"
 
     YamlStandards\YamlStandardsFooBundle\DataFixtures\Performance\ProductDataFixture:
         arguments:
@@ -519,8 +519,8 @@ services:
 
     YamlStandards\YamlStandardsFooBundle\Model\Feed\FeedConfigFacade:
         arguments:
-            - '%yamlStandards.feed_dir%'
             - '%yamlStandards.feed_url_prefix%'
+            - '%yamlStandards.feed_dir%'
 
     YamlStandards\YamlStandardsFooBundle\Model\Feed\FeedPathProvider:
         arguments:
@@ -770,8 +770,8 @@ services:
 
     YamlStandards\YamlStandardsFooBundle\Model\Security\LoginAsUserFacade:
         arguments:
-            - '@event_dispatcher'
             - '@security.token_storage'
+            - '@event_dispatcher'
 
     YamlStandards\YamlStandardsFooBundle\Model\Security\LoginListener:
         tags:
@@ -779,8 +779,8 @@ services:
 
     YamlStandards\YamlStandardsFooBundle\Model\Security\LoginService:
         arguments:
-            - '@YamlStandards\Symfony\Component\HttpKernel\Debug\TraceableEventDispatcher'
             - '@security.token_storage'
+            - '@YamlStandards\Symfony\Component\HttpKernel\Debug\TraceableEventDispatcher'
 
     YamlStandards\YamlStandardsFooBundle\Model\Sitemap\SitemapDumperFactory:
         arguments:
@@ -812,9 +812,9 @@ services:
 
     YamlStandards\YamlStandardsFooBundle\Twig\Javascript\JavascriptCompilerService:
         arguments:
-            - '%yamlStandards.javascript_url_prefix%'
             - '%yamlStandards.web_dir%'
             - ['%yamlStandards.javascript_sources_dir%', '%yamlStandards.framework.javascript_sources_dir%']
+            - '%yamlStandards.javascript_url_prefix%'
 
     yamlStandards.doctrine.cache_driver.metadata_cache:
         arguments:
@@ -845,9 +845,9 @@ services:
 
     yamlStandards.fragment.handler:
         arguments:
-            - '%kernel.debug%'
-            - '@request_stack'
             - '@service_container'
+            - '@request_stack'
+            - '%kernel.debug%'
         class: YamlStandards\YamlStandardsFooBundle\Component\HttpFoundation\FragmentHandler
 
     # disable original DefaultPhpFileExtractor
@@ -860,8 +860,8 @@ services:
 
     yamlStandards.joschi127_doctrine_entity_override.event_subscriber.load_orm_metadata:
         arguments:
-            - "%yamlStandards.entity_extension.map%"
             - "@service_container"
+            - "%yamlStandards.entity_extension.map%"
         class: YamlStandards\Joschi127\DoctrineEntityOverrideBundle\EventListener\LoadORMMetadataSubscriber
         tags:
             - { name: yamlStandards.doctrine.event_subscriber, priority: -10 }

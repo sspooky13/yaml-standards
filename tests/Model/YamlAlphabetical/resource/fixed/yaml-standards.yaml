@@ -1,6 +1,6 @@
 -  pathsToCheck:
-      - path/to/dir
       - path/to/file
+      - path/to/dir
    checkers:
     - pathToChecker: path/to/checker
       parameters:
@@ -14,8 +14,8 @@
     - pathToChecker: path/to/checker
     - pathToChecker: path/to/checker
    excludedPaths:
-    - path/to/dir
     - path/to/file
+    - path/to/dir
 
 - pathsToCheck:
      - path/to/file

@@ -60,6 +60,12 @@ services:
             - http://logs.example.com
             - true
 
+    YamlStandardsApp\Mailer\Mailer:
+        arguments:
+            - '@YamlStandardsApp\Mailer\Transport'
+            - '%yamlStandards.mailer_sender%'
+            - !php/const YamlStandardsApp\Mailer\Mailer::DEFAULT_PRIORITY
+
     # when the service definition only contains arguments, you can omit the
     # 'arguments' key and define the arguments just below the service class
     YamlStandardsApp\Twig\AppExtension:

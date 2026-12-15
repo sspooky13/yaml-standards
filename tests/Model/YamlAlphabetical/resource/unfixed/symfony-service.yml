@@ -64,3 +64,9 @@ services:
             -   name: 'yamlStandards.second_tag'
                 priority: 10
             -   'yamlStandards.third_tag'
+
+    YamlStandardsApp\Mailer\Mailer:
+        arguments:
+            - '@YamlStandardsApp\Mailer\Transport'
+            - '%yamlStandards.mailer_sender%'
+            - !php/const YamlStandardsApp\Mailer\Mailer::DEFAULT_PRIORITY
