@@ -70,3 +70,15 @@ services:
     # 'arguments' key and define the arguments just below the service class
     YamlStandardsApp\Twig\AppExtension:
         $locales: '%app_locales%'
+
+    YamlStandardsApp\Validator\ConstraintValidatorFactory:
+        $aliases: [
+            'yamlStandards.validator',
+            'yamlStandards.constraint_validator'
+        ]
+        arguments:
+            - ~
+            - {
+                'YamlStandardsApp\Validator\ImageValidator': 'yamlStandards.image_validator',
+                'YamlStandardsApp\Validator\FileValidator': 'yamlStandards.file_validator'
+            }

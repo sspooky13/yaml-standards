@@ -239,6 +239,15 @@ class YamlService
      * to
      *
      * foo: | or < \n this is really a \n single line of text \n despite appearances\n
+     *
+     * and inline collection written on more lines, e.g.
+     * - {
+     *     foo: bar
+     * }
+     *
+     * to
+     *
+     * - {\n    foo: bar\n}
      */
     public static function mergeMultipleValueLinesTogether(array $yamlLines): array
     {
@@ -271,7 +280,7 @@ class YamlService
 
         $yamlLines = array_values($yamlLines); // reset array keys
 
-        return $yamlLines;
+        return self::mergeMultipleLinesInlineCollectionTogether($yamlLines);
     }
 
     /**
@@ -525,5 +534,48 @@ class YamlService
     private static function removeQuotationMarks(string $value)
     {
         return str_replace(['"', "'"], '', $value);
+    }
+
+    /**
+     * @param string[] $yamlLines
+     * @return string[]
+     */
+    private static function mergeMultipleLinesInlineCollectionTogether(array $yamlLines): array
+    {
+        $openingLineNumber = null;
+        $flowCollectionDepth = 0;
+
+        foreach ($yamlLines as $yamlLineNumber => $yamlLine) {
+            if (self::isLineComment($yamlLine)) {
+                if ($openingLineNumber !== null) {
+                    $yamlLines[$openingLineNumber] .= "\n" . $yamlLine;
+                    unset($yamlLines[$yamlLineNumber]);
+                }
+
+                continue;
+            }
+
+            // ignore brackets in quoted strings and in comment, e.g. "foo: '{' # }"
+            $lineWithoutStrings = preg_replace('~' . Inline::REGEX_QUOTED_STRING . '~u', '', $yamlLine);
+            $lineWithoutStrings = preg_replace('~\s#.*$~', '', $lineWithoutStrings);
+
+            if ($openingLineNumber !== null) {
+                $yamlLines[$openingLineNumber] .= "\n" . $yamlLine;
+                unset($yamlLines[$yamlLineNumber]);
+                $flowCollectionDepth += self::getFlowCollectionDepthChange($lineWithoutStrings);
+                if ($flowCollectionDepth <= 0) {
+                    $openingLineNumber = null;
+                }
+
+                continue;
+            }
+
+            $flowCollectionDepth = self::getFlowCollectionDepthChange($lineWithoutStrings);
+            if ($flowCollectionDepth > 0) {
+                $openingLineNumber = $yamlLineNumber;
+            }
+        }
+
+        return array_values($yamlLines);
     }
 }

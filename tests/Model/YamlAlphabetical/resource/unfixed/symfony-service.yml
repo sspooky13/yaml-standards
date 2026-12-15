@@ -70,3 +70,15 @@ services:
             - '@YamlStandardsApp\Mailer\Transport'
             - '%yamlStandards.mailer_sender%'
             - !php/const YamlStandardsApp\Mailer\Mailer::DEFAULT_PRIORITY
+
+    YamlStandardsApp\Validator\ConstraintValidatorFactory:
+        arguments:
+            - ~
+            - {
+                'YamlStandardsApp\Validator\ImageValidator': 'yamlStandards.image_validator',
+                'YamlStandardsApp\Validator\FileValidator': 'yamlStandards.file_validator'
+            }
+        $aliases: [
+            'yamlStandards.validator',
+            'yamlStandards.constraint_validator'
+        ]

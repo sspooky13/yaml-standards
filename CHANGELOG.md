@@ -10,6 +10,7 @@
 - [#94] fixed indent standard requiring extra spaces after dash for tagged inline map, e.g. `- !tagged_locator { tag: 'foo' }`
 - [#95] fixed alphabetical standard duplicating array item when next item has more spaces after dash, e.g. `- foo` and `-   bar: baz`
 - [#96] fixed alphabetical standard sorting array items (e.g. service arguments), order of array items is significant, so they are kept, only keys are sorted
+- [#97] fixed alphabetical standard breaking inline collection written on more lines, e.g. `- {` ... `}`
 
 ## [9.2.1]
 ### Fixed
@@ -294,6 +295,7 @@ patchesJson6902:
 [@DavidOstrozlik]: https://github.com/DavidOstrozlik
 [@PetrHeinz]: https://github.com/PetrHeinz
 
+[#97]: https://github.com/sspooky13/yaml-standards/issues/97
 [#96]: https://github.com/sspooky13/yaml-standards/issues/96
 [#95]: https://github.com/sspooky13/yaml-standards/issues/95
 [#94]: https://github.com/sspooky13/yaml-standards/issues/94
