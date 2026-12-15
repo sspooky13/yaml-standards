@@ -11,6 +11,7 @@
 - [#95] fixed alphabetical standard duplicating array item when next item has more spaces after dash, e.g. `- foo` and `-   bar: baz`
 - [#96] fixed alphabetical standard sorting array items (e.g. service arguments), order of array items is significant, so they are kept, only keys are sorted
 - [#97] fixed alphabetical standard breaking inline collection written on more lines, e.g. `- {` ... `}`
+- fixed `--fix` option leaving file unfixed when one fixer changes result of another (e.g. alphabetical with service argument), fixers now run again until file stops changing
 
 ## [9.2.1]
 ### Fixed

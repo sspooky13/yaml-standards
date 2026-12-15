@@ -1,0 +1,6 @@
+services:
+    YamlStandards\Model\YamlServiceArgument\resource\TestService\LeadingArgumentsTestService:
+        arguments:
+            $autowiredService: '@yamlStandards.autowired_service'
+            $cacheDir: '%kernel.cache_dir%'
+            $rootDir: '%kernel.project_dir%'

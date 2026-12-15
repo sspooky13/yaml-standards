@@ -28,6 +28,9 @@ class YamlCommand extends Command
     public const OPTION_DISABLE_CACHE = 'no-cache';
     public const OPTION_DISABLE_PROGRESS_BAR = 'no-progress-bar';
 
+    // fixers run again while file is changing, because one fixer can change result of another, limit protects against fixers changing file back and forth
+    private const MAX_COUNT_OF_FIX_ROUNDS = 10;
+
     protected static $defaultName = self::COMMAND_NAME;
 
     protected function configure(): void
@@ -82,17 +85,17 @@ class YamlCommand extends Command
                 }
 
                 try {
-                    foreach ($yamlStandardConfigSingleData->getYamlStandardConfigsSingleStandardData() as $yamlStandardConfigSingleCheckerData) {
-                        $standardParametersData = $yamlStandardConfigSingleCheckerData->getStandardParametersData();
-                        $checker = $yamlStandardConfigSingleCheckerData->getChecker();
-                        $fixer = $yamlStandardConfigSingleCheckerData->getFixer();
+                    if ($inputSettingData->isFixEnabled()) {
+                        $fileResults = $this->fixFile($pathToFile, $yamlStandardConfigSingleData->getYamlStandardConfigsSingleStandardData());
+                    }
 
-                        if ($fixer !== null && $inputSettingData->isFixEnabled()) {
-                            $result = $fixer->runFix($pathToFile, $pathToFile, $standardParametersData);
-                        } else {
-                            $result = $checker->runCheck($pathToFile, $standardParametersData);
+                    foreach ($yamlStandardConfigSingleData->getYamlStandardConfigsSingleStandardData() as $yamlStandardConfigSingleCheckerData) {
+                        if ($yamlStandardConfigSingleCheckerData->getFixer() !== null && $inputSettingData->isFixEnabled()) {
+                            continue;
                         }
-                        $fileResults[] = $result;
+
+                        $checker = $yamlStandardConfigSingleCheckerData->getChecker();
+                        $fileResults[] = $checker->runCheck($pathToFile, $yamlStandardConfigSingleCheckerData->getStandardParametersData());
                     }
                 } catch (ParseException $e) {
                     $message = sprintf('Unable to parse the YAML string: %s', $e->getMessage());
@@ -150,5 +153,37 @@ class YamlCommand extends Command
         }
 
         return false;
+    }
+
+    /**
+     * @param string $pathToFile
+     * @param \YamlStandards\Model\Config\YamlStandardConfigSingleStandardData[] $yamlStandardConfigsSingleStandardData
+     * @return \YamlStandards\Result\Result[]
+     */
+    private function fixFile(string $pathToFile, array $yamlStandardConfigsSingleStandardData): array
+    {
+        $fileResults = [];
+        for ($round = 1; $round <= self::MAX_COUNT_OF_FIX_ROUNDS; $round++) {
+            $fileContentBeforeRound = file_get_contents($pathToFile);
+
+            foreach ($yamlStandardConfigsSingleStandardData as $yamlStandardConfigSingleCheckerData) {
+                $fixer = $yamlStandardConfigSingleCheckerData->getFixer();
+                if ($fixer === null) {
+                    continue;
+                }
+
+                $result = $fixer->runFix($pathToFile, $pathToFile, $yamlStandardConfigSingleCheckerData->getStandardParametersData());
+                // from next rounds report only what was fixed again
+                if ($round === 1 || $result->getResultCode() !== Result::RESULT_CODE_OK) {
+                    $fileResults[] = $result;
+                }
+            }
+
+            if (file_get_contents($pathToFile) === $fileContentBeforeRound) {
+                break;
+            }
+        }
+
+        return $fileResults;
     }
 }

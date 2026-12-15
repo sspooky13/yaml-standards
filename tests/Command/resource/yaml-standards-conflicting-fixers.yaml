@@ -1,0 +1,9 @@
+-   pathsToCheck:
+        - tests/Command/resource/temp/conflicting-fixers.yml
+    checkers:
+        -   pathToChecker: YamlStandards\Model\YamlAlphabetical\YamlAlphabeticalChecker
+            parameters:
+                { depth: 4 }
+        -   pathToChecker: YamlStandards\Model\YamlServiceArgument\YamlServiceArgumentChecker
+            parameters:
+                { serviceArgumentType: specifically }

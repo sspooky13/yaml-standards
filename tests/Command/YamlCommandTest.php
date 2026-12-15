@@ -124,6 +124,27 @@ class YamlCommandTest extends TestCase
         $this->assertEquals(0, $commandExitCode);
     }
 
+    public function testFixFileByFixersChangingResultOfEachOtherInOneRun(): void
+    {
+        $pathToFile = __DIR__ . '/resource/temp/conflicting-fixers.yml';
+        copy(__DIR__ . '/resource/conflictingFixers/unfixed.yml', $pathToFile);
+
+        $command = $this->createCommandTester();
+        $fixExitCode = $command->execute([
+            YamlCommand::ARGUMENT_PATH_TO_CONFIG_FILE => __DIR__ . '/resource/yaml-standards-conflicting-fixers.yaml',
+            '--' . YamlCommand::OPTION_FIX => true,
+            '--' . YamlCommand::OPTION_DISABLE_CACHE => true,
+        ]);
+        $checkExitCode = $command->execute([
+            YamlCommand::ARGUMENT_PATH_TO_CONFIG_FILE => __DIR__ . '/resource/yaml-standards-conflicting-fixers.yaml',
+            '--' . YamlCommand::OPTION_DISABLE_CACHE => true,
+        ]);
+
+        $this->assertEquals(0, $fixExitCode);
+        $this->assertSame(file_get_contents(__DIR__ . '/resource/conflictingFixers/fixed.yml'), file_get_contents($pathToFile));
+        $this->assertEquals(0, $checkExitCode);
+    }
+
     /**
      * @return \Symfony\Component\Console\Tester\CommandTester
      */
