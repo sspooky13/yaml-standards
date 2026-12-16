@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace YamlStandards\Model\YamlServiceAliasing;
 
 use Override;
-use SebastianBergmann\Diff\Differ;
-use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
 use YamlStandards\Model\AbstractChecker;
+use YamlStandards\Model\Component\DifferFactory;
 use YamlStandards\Model\Component\YamlService;
 use YamlStandards\Model\Config\StandardParametersData;
 use YamlStandards\Result\Result;
@@ -38,7 +37,7 @@ class YamlServiceAliasingChecker extends AbstractChecker
             return new Result($pathToFile, Result::RESULT_CODE_OK);
         }
 
-        $differ = new Differ(new UnifiedDiffOutputBuilder());
+        $differ = DifferFactory::create();
         $diffBetweenStrings = $differ->diff($yamlContent, $correctYamlContent);
 
         return new Result($pathToFile, Result::RESULT_CODE_INVALID_FILE_SYNTAX, $diffBetweenStrings, true);

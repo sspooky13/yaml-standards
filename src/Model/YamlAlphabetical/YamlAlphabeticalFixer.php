@@ -5,10 +5,9 @@ declare(strict_types=1);
 namespace YamlStandards\Model\YamlAlphabetical;
 
 use Override;
-use SebastianBergmann\Diff\Differ;
-use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
 use Symfony\Component\Yaml\Yaml;
 use YamlStandards\Model\AbstractFixer;
+use YamlStandards\Model\Component\DifferFactory;
 use YamlStandards\Model\Config\StandardParametersData;
 use YamlStandards\Result\Result;
 
@@ -39,7 +38,7 @@ class YamlAlphabeticalFixer extends AbstractFixer
 
         file_put_contents($pathToDumpFixedFile, $rightFileContent);
 
-        $differ = new Differ(new UnifiedDiffOutputBuilder());
+        $differ = DifferFactory::create();
         $diffBetweenStrings = $differ->diff($fileContent, $rightFileContent);
 
         return new Result($pathToFile, Result::RESULT_CODE_FIXED_INVALID_FILE_SYNTAX, $diffBetweenStrings);

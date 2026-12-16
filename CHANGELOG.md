@@ -2,9 +2,10 @@
 
 ## [Unreleased]
 ### Added
-- added support for sebastian/diff version 8
+- added support for sebastian/diff version 8 and 9
 
 ### Changed
+- diff output of standards shows line numbers in hunk header, e.g. `@@ -3,4 +3,4 @@` instead of `@@ @@`
 - [#92] updated dev dependencies (PHPUnit 12/13, PHPStan 2, Phing 3, Shopsys coding standards 18 with ECS config in `ecs.php`), Thanks to [@bnowak] for start
 
 ### Removed

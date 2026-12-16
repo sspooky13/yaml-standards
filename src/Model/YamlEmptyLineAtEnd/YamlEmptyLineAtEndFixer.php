@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace YamlStandards\Model\YamlEmptyLineAtEnd;
 
 use Override;
-use SebastianBergmann\Diff\Differ;
-use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
 use YamlStandards\Model\AbstractFixer;
+use YamlStandards\Model\Component\DifferFactory;
 use YamlStandards\Model\Config\StandardParametersData;
 use YamlStandards\Result\Result;
 
@@ -38,7 +37,7 @@ class YamlEmptyLineAtEndFixer extends AbstractFixer
 
         file_put_contents($pathToDumpFixedFile, $correctYamlContent);
 
-        $differ = new Differ(new UnifiedDiffOutputBuilder());
+        $differ = DifferFactory::create();
         $diffBetweenStrings = $differ->diff($yamlContent, $correctYamlContent);
 
         return new Result($pathToFile, Result::RESULT_CODE_FIXED_INVALID_FILE_SYNTAX, $diffBetweenStrings);
