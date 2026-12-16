@@ -12,6 +12,6 @@ if (!file_exists($phingPhpFilePath)) {
 // turn off html errors
 ini_set('html_errors', 'off');
 
-putenv('PHING_HOME=' . realpath(dirname($phingPhpFilePath)));
+putenv('PHING_HOME=' . realpath(dirname($phingPhpFilePath, 2)));
 
 require_once $phingPhpFilePath;

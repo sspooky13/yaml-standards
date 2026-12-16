@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace YamlStandards\Model\YamlAlphabetical;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
@@ -99,11 +100,11 @@ class YamlSortServiceTest extends TestCase
     }
 
     /**
-     * @dataProvider getDataForAlphabeticalSortProvider
      * @param array $expectedSortedArray
      * @param int $depth
      * @param string[] $prioritizedKeys
      */
+    #[DataProvider('getDataForAlphabeticalSortProvider')]
     public function testSortArrayByDepth(array $expectedSortedArray, int $depth, array $prioritizedKeys): void
     {
         /** @var string[] $array */
@@ -238,11 +239,11 @@ class YamlSortServiceTest extends TestCase
     }
 
     /**
-     * @dataProvider getArrayDataAndPrioritizedKeysProvider
      * @param string[] $array
      * @param string[] $expectedSortedArray
      * @param string[] $prioritizedKey
      */
+    #[DataProvider('getArrayDataAndPrioritizedKeysProvider')]
     public function testSortArrayByPrioritizedKeys(array $array, array $expectedSortedArray, array $prioritizedKey): void
     {
         $reflectionClass = new ReflectionClass(YamlSortService::class);

@@ -4,6 +4,9 @@
 ### Added
 - added support for sebastian/diff version 8
 
+### Changed
+- [#92] updated dev dependencies (PHPUnit 12/13, PHPStan 2, Phing 3, Shopsys coding standards 18 with ECS config in `ecs.php`), Thanks to [@bnowak] for start
+
 ### Removed
 - [#93] dropped support PHP 8.2 and lower
 - [#93] dropped support Symfony 4, Symfony 5.3 and lower, Symfony 6.3 and lower and Symfony 7.3 and lower, only LTS versions 5.4 and 6.4 and versions 7.4 and 8 are supported
@@ -307,6 +310,7 @@ patchesJson6902:
 
 [#97]: https://github.com/sspooky13/yaml-standards/issues/97
 [#93]: https://github.com/sspooky13/yaml-standards/issues/93
+[#92]: https://github.com/sspooky13/yaml-standards/issues/92
 [#96]: https://github.com/sspooky13/yaml-standards/issues/96
 [#95]: https://github.com/sspooky13/yaml-standards/issues/95
 [#94]: https://github.com/sspooky13/yaml-standards/issues/94
