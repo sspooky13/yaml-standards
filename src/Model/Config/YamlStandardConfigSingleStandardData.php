@@ -10,30 +10,15 @@ use YamlStandards\Model\AbstractFixer;
 class YamlStandardConfigSingleStandardData
 {
     /**
-     * @var \YamlStandards\Model\AbstractChecker
-     */
-    private $checker;
-
-    /**
-     * @var \YamlStandards\Model\AbstractFixer|null
-     */
-    private $fixer;
-
-    /**
-     * @var \YamlStandards\Model\Config\StandardParametersData
-     */
-    private $standardParametersData;
-
-    /**
      * @param \YamlStandards\Model\AbstractChecker $checker
      * @param \YamlStandards\Model\AbstractFixer|null $fixer
      * @param \YamlStandards\Model\Config\StandardParametersData $standardParametersData
      */
-    public function __construct(AbstractChecker $checker, ?AbstractFixer $fixer, StandardParametersData $standardParametersData)
-    {
-        $this->checker = $checker;
-        $this->fixer = $fixer;
-        $this->standardParametersData = $standardParametersData;
+    public function __construct(
+        private AbstractChecker $checker,
+        private ?AbstractFixer $fixer,
+        private StandardParametersData $standardParametersData,
+    ) {
     }
 
     /**

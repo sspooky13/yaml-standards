@@ -7,22 +7,10 @@ namespace YamlStandards\Model\YamlServiceArgument\resource\TestService;
 class NestedListArgumentTestService
 {
     /**
-     * @var iterable
+     * @param iterable<mixed> $allClients
+     * @param iterable<mixed> $persistentClients
      */
-    private $allClients;
-
-    /**
-     * @var iterable
-     */
-    private $persistentClients;
-
-    /**
-     * @param iterable $allClients
-     * @param iterable $persistentClients
-     */
-    public function __construct(iterable $allClients, iterable $persistentClients = [])
+    public function __construct(private iterable $allClients, private iterable $persistentClients = [])
     {
-        $this->allClients = $allClients;
-        $this->persistentClients = $persistentClients;
     }
 }

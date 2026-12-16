@@ -42,9 +42,14 @@ class YamlSortService
      * @param int $currentDepth
      * @return string[]
      */
-    private static function recursiveKsort(array $yamlArrayData, int $depth, array $prioritizedKeys, int $currentDepth = 2): array
-    {
+    private static function recursiveKsort(
+        array $yamlArrayData,
+        int $depth,
+        array $prioritizedKeys,
+        int $currentDepth = 2,
+    ): array {
         $yamlArrayData = self::sortArrayKeyWithUnderscoresAsFirst($yamlArrayData, $prioritizedKeys);
+
         foreach ($yamlArrayData as $key => $value) {
             if (is_array($value)) {
                 // ignore "empty_array" key because they not included in file, they are only auxiliary variables
@@ -162,13 +167,16 @@ class YamlSortService
     private static function isArrayOfItems(array $yamlArrayData): bool
     {
         $countOfItems = 0;
+
         foreach (array_keys($yamlArrayData) as $key) {
             $key = (string)$key;
+
             if (preg_match(YamlAlphabeticalDataFactory::REGEX_KEY_COMMENT_OR_EMPTY_LINE_WITH_NUMBER_AT_END, $key) === 1) {
                 continue;
             }
 
             $key = preg_replace(YamlAlphabeticalDataFactory::REGEX_KEY_ARRAY_WITHOUT_KEY_WITH_NUMBER_AT_END, '', $key);
+
             if (preg_match(YamlAlphabeticalDataFactory::REGEX_KEY_DASH_WITH_NUMBER_AT_END, $key) === 1 || YamlService::hasLineDashOnStartOfLine(trim($key))) {
                 $countOfItems++;
             }
@@ -181,8 +189,7 @@ class YamlSortService
      * @param string[] $array
      * @param int $positionFrom
      * @param int $positionTo
-     *
-     * @link https://stackoverflow.com/a/28831998
+     * @see https://stackoverflow.com/a/28831998
      */
     private static function changeElementPositionInArray(array &$array, int $positionFrom, int $positionTo): void
     {

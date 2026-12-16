@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace YamlStandards\Model\YamlAlphabetical;
 
+use Override;
 use SebastianBergmann\Diff\Differ;
 use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
 use Symfony\Component\Yaml\Yaml;
@@ -17,10 +18,14 @@ use YamlStandards\Result\Result;
 class YamlAlphabeticalFixer extends AbstractFixer
 {
     /**
-     * @inheritDoc
+     * {@inheritdoc}
      */
-    public function fix(string $pathToFile, string $pathToDumpFixedFile, StandardParametersData $standardParametersData): Result
-    {
+    #[Override]
+    public function fix(
+        string $pathToFile,
+        string $pathToDumpFixedFile,
+        StandardParametersData $standardParametersData,
+    ): Result {
         $fileContent = file_get_contents($pathToFile);
         $fileContent = str_replace("\r", '', $fileContent); // remove carriage returns
 

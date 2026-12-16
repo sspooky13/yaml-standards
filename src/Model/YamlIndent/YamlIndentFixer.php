@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace YamlStandards\Model\YamlIndent;
 
+use Override;
 use SebastianBergmann\Diff\Differ;
 use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
 use YamlStandards\Model\AbstractFixer;
@@ -16,10 +17,14 @@ use YamlStandards\Result\Result;
 class YamlIndentFixer extends AbstractFixer
 {
     /**
-     * @inheritDoc
+     * {@inheritdoc}
      */
-    public function fix(string $pathToFile, string $pathToDumpFixedFile, StandardParametersData $standardParametersData): Result
-    {
+    #[Override]
+    public function fix(
+        string $pathToFile,
+        string $pathToDumpFixedFile,
+        StandardParametersData $standardParametersData,
+    ): Result {
         $fileContent = file_get_contents($pathToFile);
         $fileContent = str_replace("\r", '', $fileContent); // remove carriage returns
         $fileLines = explode("\n", $fileContent);

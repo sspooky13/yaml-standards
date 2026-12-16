@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace YamlStandards\Model\YamlServiceAliasing;
 
+use Override;
 use SebastianBergmann\Diff\Differ;
 use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
 use YamlStandards\Model\AbstractFixer;
@@ -17,10 +18,14 @@ use YamlStandards\Result\Result;
 class YamlServiceAliasingFixer extends AbstractFixer
 {
     /**
-     * @inheritDoc
+     * {@inheritdoc}
      */
-    public function fix(string $pathToFile, string $pathToDumpFixedFile, StandardParametersData $standardParametersData): Result
-    {
+    #[Override]
+    public function fix(
+        string $pathToFile,
+        string $pathToDumpFixedFile,
+        StandardParametersData $standardParametersData,
+    ): Result {
         $yamlContent = file_get_contents($pathToFile);
         $yamlContent = str_replace("\r", '', $yamlContent); // remove carriage returns
         $yamlLines = explode("\n", $yamlContent);

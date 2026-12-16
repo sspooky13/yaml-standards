@@ -22,10 +22,13 @@ class YamlEmptyLineAtEndDataFactory
             if (YamlService::isLineNotBlank($yamlLine)) {
                 $yamlLines = array_slice($yamlLines, 0, $key + 1);
                 $yamlLines[] = '';
+
                 break;
             }
+
             if ($key === $lastKey) {
                 $yamlLines = [''];
+
                 break;
             }
         }

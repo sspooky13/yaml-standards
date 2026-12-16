@@ -7,22 +7,10 @@ namespace YamlStandards\Model\YamlServiceArgument\resource\TestService;
 class UnorderedMultiLineArgumentsTestService
 {
     /**
-     * @var string
-     */
-    private $name;
-
-    /**
-     * @var string[]
-     */
-    private $mapping;
-
-    /**
      * @param string $name
      * @param string[] $mapping
      */
-    public function __construct(string $name, array $mapping)
+    public function __construct(private string $name, private array $mapping)
     {
-        $this->name = $name;
-        $this->mapping = $mapping;
     }
 }

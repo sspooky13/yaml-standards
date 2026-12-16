@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace YamlStandards\Model\YamlSpacesBetweenGroups;
 
+use Override;
 use SebastianBergmann\Diff\Differ;
 use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
 use YamlStandards\Model\AbstractChecker;
@@ -17,8 +18,9 @@ use YamlStandards\Result\Result;
 class YamlSpacesBetweenGroupsChecker extends AbstractChecker
 {
     /**
-     * @inheritDoc
+     * {@inheritdoc}
      */
+    #[Override]
     public function check(string $pathToFile, StandardParametersData $standardParametersData): Result
     {
         $yamlContent = file_get_contents($pathToFile);

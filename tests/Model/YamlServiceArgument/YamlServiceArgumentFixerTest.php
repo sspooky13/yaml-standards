@@ -26,17 +26,17 @@ class YamlServiceArgumentFixerTest extends TestCase
         ];
 
         $tempCorrectYamlFile = $this->getTempCorrectYamlFile();
-        $YamlServiceArgumentFixer = new YamlServiceArgumentFixer();
+        $yamlServiceArgumentFixer = new YamlServiceArgumentFixer();
 
         foreach ($pathToUnfixedFiles as $key => $pathToUnfixedFile) {
             $standardParametersDataGradually = $this->getStandardsParametersData(YamlStandardConfigDefinition::CONFIG_PARAMETERS_SERVICE_ARGUMENT_TYPE_VALUE_GRADUALLY);
-            $YamlServiceArgumentFixer->fix($pathToUnfixedFile, $tempCorrectYamlFile, $standardParametersDataGradually);
+            $yamlServiceArgumentFixer->fix($pathToUnfixedFile, $tempCorrectYamlFile, $standardParametersDataGradually);
             $yamlFileContent = file_get_contents($tempCorrectYamlFile);
             $correctYamlFileContent = file_get_contents($pathToFixedGraduallyFiles[$key]);
             $this->assertSame($correctYamlFileContent, $yamlFileContent);
 
             $standardParametersDataSpecifically = $this->getStandardsParametersData(YamlStandardConfigDefinition::CONFIG_PARAMETERS_SERVICE_ARGUMENT_TYPE_VALUE_SPECIFICALLY);
-            $YamlServiceArgumentFixer->fix($pathToUnfixedFile, $tempCorrectYamlFile, $standardParametersDataSpecifically);
+            $yamlServiceArgumentFixer->fix($pathToUnfixedFile, $tempCorrectYamlFile, $standardParametersDataSpecifically);
             $yamlFileContent = file_get_contents($tempCorrectYamlFile);
             $correctYamlFileContent = file_get_contents($pathToFixedSpecificallyFiles[$key]);
             $this->assertSame($correctYamlFileContent, $yamlFileContent);

@@ -31,6 +31,7 @@ class YamlSpacesBetweenGroupsDataFactoryTest extends TestCase
         $rightLevels = [1, 2, 2, 3, 4, 5];
 
         $yamlLineLevels = [];
+
         foreach ($yamlLines as $key => $yamlLine) {
             $yamlLineLevels[] = $reflectionMethod->invokeArgs(new YamlSpacesBetweenGroupsDataFactory(), [$key, $yamlLines, YamlService::rowIndentsOf($yamlLine)]);
         }

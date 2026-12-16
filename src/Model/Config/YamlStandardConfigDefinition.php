@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace YamlStandards\Model\Config;
 
+use Override;
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
@@ -36,8 +37,9 @@ class YamlStandardConfigDefinition implements ConfigurationInterface
     private const REGEX_FILE_EXTENSION = '/\..+$/';
 
     /**
-     * @inheritDoc
+     * {@inheritdoc}
      */
+    #[Override]
     public function getConfigTreeBuilder(): TreeBuilder
     {
         $treeBuilder = new TreeBuilder('yaml_standards_config');
@@ -71,8 +73,8 @@ class YamlStandardConfigDefinition implements ConfigurationInterface
                         })
                         ->thenInvalid('Invalid pattern: %s. Pattern must have to suffix defined.')
                     ->end()
-                    ->/** @scrutinizer ignore-call */prototype('scalar')->end()
-                ->/** @scrutinizer ignore-call */end()
+                    ->/** @scrutinizer ignore-call */ prototype('scalar')->end()
+                ->/** @scrutinizer ignore-call */ end()
                 ->arrayNode(self::CONFIG_EXCLUDED_PATHS)
                     ->validate()
                         ->ifTrue(function (array $patterns) {

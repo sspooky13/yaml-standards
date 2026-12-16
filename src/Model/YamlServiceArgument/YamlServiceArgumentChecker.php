@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace YamlStandards\Model\YamlServiceArgument;
 
+use Override;
 use SebastianBergmann\Diff\Differ;
 use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
 use YamlStandards\Model\AbstractChecker;
@@ -16,6 +17,12 @@ use YamlStandards\Result\Result;
  */
 class YamlServiceArgumentChecker extends AbstractChecker
 {
+    /**
+     * @param string $pathToFile
+     * @param \YamlStandards\Model\Config\StandardParametersData $standardParametersData
+     * @return \YamlStandards\Result\Result
+     */
+    #[Override]
     public function check(string $pathToFile, StandardParametersData $standardParametersData): Result
     {
         $yamlContent = file_get_contents($pathToFile);

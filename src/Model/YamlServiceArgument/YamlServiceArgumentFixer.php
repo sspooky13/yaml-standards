@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace YamlStandards\Model\YamlServiceArgument;
 
+use Override;
 use SebastianBergmann\Diff\Differ;
 use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
 use YamlStandards\Model\AbstractFixer;
@@ -16,8 +17,18 @@ use YamlStandards\Result\Result;
  */
 class YamlServiceArgumentFixer extends AbstractFixer
 {
-    public function fix(string $pathToFile, string $pathToDumpFixedFile, StandardParametersData $standardParametersData): Result
-    {
+    /**
+     * @param string $pathToFile
+     * @param string $pathToDumpFixedFile
+     * @param \YamlStandards\Model\Config\StandardParametersData $standardParametersData
+     * @return \YamlStandards\Result\Result
+     */
+    #[Override]
+    public function fix(
+        string $pathToFile,
+        string $pathToDumpFixedFile,
+        StandardParametersData $standardParametersData,
+    ): Result {
         $yamlContent = file_get_contents($pathToFile);
         $yamlContent = str_replace("\r", '', $yamlContent); // remove carriage returns
         $yamlLines = explode("\n", $yamlContent);

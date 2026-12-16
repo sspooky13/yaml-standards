@@ -244,8 +244,11 @@ class YamlSortServiceTest extends TestCase
      * @param string[] $prioritizedKey
      */
     #[DataProvider('getArrayDataAndPrioritizedKeysProvider')]
-    public function testSortArrayByPrioritizedKeys(array $array, array $expectedSortedArray, array $prioritizedKey): void
-    {
+    public function testSortArrayByPrioritizedKeys(
+        array $array,
+        array $expectedSortedArray,
+        array $prioritizedKey,
+    ): void {
         $reflectionClass = new ReflectionClass(YamlSortService::class);
         $reflectionMethod = $reflectionClass->getMethod('sortArrayElementsByPrioritizedKeys');
         $reflectionMethod->setAccessible(true);

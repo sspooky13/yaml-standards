@@ -7,24 +7,11 @@ namespace YamlStandards\Model\YamlServiceArgument\resource\TestService;
 class SimpleTestService
 {
     /**
-     * @var string
+     * @param string $param1
+     * @param string $param2
+     * @param int $param3
      */
-    private $param1;
-
-    /**
-     * @var string
-     */
-    private $param2;
-
-    /**
-     * @var int
-     */
-    private $param3;
-
-    public function __construct(string $param1, string $param2, int $param3)
+    public function __construct(private string $param1, private string $param2, private int $param3)
     {
-        $this->param1 = $param1;
-        $this->param2 = $param2;
-        $this->param3 = $param3;
     }
 }

@@ -214,7 +214,6 @@ class YamlService
      *
      * @param string $line
      * @return bool
-     *
      * @example
      * services:
      *      Foo\FooBundle\FooFacade:
@@ -229,7 +228,6 @@ class YamlService
     /**
      * @param string[] $yamlLines
      * @return string[]
-     *
      * @example
      * foo: | or <
      *     this is really a
@@ -254,28 +252,32 @@ class YamlService
         foreach ($yamlLines as $yamlLineNumber => $yamlLine) {
             $explodedCurrentLine = explode(':', $yamlLine);
             $value = array_key_exists(1, $explodedCurrentLine) ? $explodedCurrentLine[1] : '';
-            if (self::isMultipleLinesValue($value)) {
-                $countOfCurrentLineIndents = self::rowIndentsOf($yamlLine);
-                $explodedLine = explode(':', $yamlLine);
-                $value = $explodedLine[1];
 
-                $value .= "\n";
-                foreach ($yamlLines as $lineNumber => $fileLine) {
-                    if ($lineNumber <= $yamlLineNumber) {
-                        continue;
-                    }
-                    $countOfLineIndents = self::rowIndentsOf($fileLine);
+            if (self::isMultipleLinesValue($value) === false) {
+                continue;
+            }
 
-                    if ($countOfLineIndents <= $countOfCurrentLineIndents) {
-                        break;
-                    }
+            $countOfCurrentLineIndents = self::rowIndentsOf($yamlLine);
+            $explodedLine = explode(':', $yamlLine);
+            $value = $explodedLine[1];
 
-                    $value .= $fileLine . "\n";
-                    unset($yamlLines[$lineNumber]);
+            $value .= "\n";
+
+            foreach ($yamlLines as $lineNumber => $fileLine) {
+                if ($lineNumber <= $yamlLineNumber) {
+                    continue;
+                }
+                $countOfLineIndents = self::rowIndentsOf($fileLine);
+
+                if ($countOfLineIndents <= $countOfCurrentLineIndents) {
+                    break;
                 }
 
-                $yamlLines[$yamlLineNumber] = $explodedCurrentLine[0] . ':' . rtrim($value);
+                $value .= $fileLine . "\n";
+                unset($yamlLines[$lineNumber]);
             }
+
+            $yamlLines[$yamlLineNumber] = $explodedCurrentLine[0] . ':' . rtrim($value);
         }
 
         $yamlLines = array_values($yamlLines); // reset array keys
@@ -292,6 +294,7 @@ class YamlService
     {
         $arrayKeys = array_keys($yamlLines);
         $lastKey = end($arrayKeys);
+
         while ($key < $lastKey) {
             $key++;
             $line = $yamlLines[$key];
@@ -314,13 +317,17 @@ class YamlService
      */
     public static function getServiceClassName(array $yamlLines, int $key, int $countOfRowIndents): ?string
     {
-        while ($key < count($yamlLines)) {
+        $countOfYamlLines = count($yamlLines);
+
+        while ($key < $countOfYamlLines) {
             $key++;
+
             if (!isset($yamlLines[$key])) {
                 break;
             }
             $nextYamlLine = $yamlLines[$key];
             $explodedNextLine = explode(':', $nextYamlLine);
+
             if (count($explodedNextLine) < 2) {
                 continue;
             }
@@ -344,6 +351,7 @@ class YamlService
             $key--;
             $prevLine = $yamlLines[$key];
             $explodedPrevLine = explode(':', $prevLine);
+
             if (count($explodedPrevLine) < 2) {
                 continue;
             }
@@ -358,12 +366,15 @@ class YamlService
                 }
             }
 
-            if ($countOfRowIndents > $countOfPrevRowIndents && self::isLineNotBlank($prevLine)) {
-                // Extract service name from the line (e.g., "YamlStandardsApp\Service\TestService:" -> "YamlStandardsApp\Service\TestService")
-                if (strpos($prevLine, ':') !== false) {
-                    $serviceName = explode(':', $prevLine)[0];
-                    return trim(self::removeQuotationMarks($serviceName));
-                }
+            if ($countOfRowIndents <= $countOfPrevRowIndents || !self::isLineNotBlank($prevLine)) {
+                continue;
+            }
+
+            // Extract service name from the line (e.g., "YamlStandardsApp\Service\TestService:" -> "YamlStandardsApp\Service\TestService")
+            if (strpos($prevLine, ':') !== false) {
+                $serviceName = explode(':', $prevLine)[0];
+
+                return trim(self::removeQuotationMarks($serviceName));
             }
         }
 
@@ -382,9 +393,11 @@ class YamlService
     {
         for ($i = $key - 1; $i >= 0; $i--) {
             $line = $yamlLines[$i];
+
             if (self::isLineBlank($line) || self::isLineComment($line)) {
                 continue;
             }
+
             if (self::rowIndentsOf($line) < $countOfRowIndents) {
                 return self::removeQuotationMarks(trim(explode(':', $line)[0]));
             }
@@ -405,16 +418,20 @@ class YamlService
     public static function hasSiblingKey(array $yamlLines, int $key, int $countOfRowIndents, string $siblingKey): bool
     {
         $directions = [1, -1];
+
         foreach ($directions as $direction) {
             for ($i = $key + $direction; array_key_exists($i, $yamlLines); $i += $direction) {
                 $line = $yamlLines[$i];
+
                 if (self::isLineBlank($line) || self::isLineComment($line)) {
                     continue;
                 }
                 $indents = self::rowIndentsOf($line);
+
                 if ($indents < $countOfRowIndents) {
                     break;
                 }
+
                 if ($indents === $countOfRowIndents && trim(explode(':', $line)[0]) === $siblingKey) {
                     return true;
                 }
@@ -467,13 +484,17 @@ class YamlService
         $entryIndents = null;
         $key = $blockKey;
 
-        while ($key < count($yamlLines)) {
+        $countOfYamlLines = count($yamlLines);
+
+        while ($key < $countOfYamlLines) {
             $key++;
+
             if (array_key_exists($key, $yamlLines) === false) {
                 break;
             }
             $line = $yamlLines[$key];
             $trimmedLine = trim($line);
+
             if ($trimmedLine === '') {
                 continue;
             }
@@ -481,14 +502,18 @@ class YamlService
 
             if ($flowCollectionDepth > 0) {
                 $flowCollectionDepth += self::getFlowCollectionDepthChange($line);
+
                 continue;
             }
+
             if (self::isEndOfBlock($trimmedLine, $lineIndents, $blockIndents)) {
                 break;
             }
+
             if ($entryIndents === null) {
                 $entryIndents = $lineIndents;
             }
+
             // a line deeper than a direct entry, while not inside an inline flow collection, is a
             // block-style nested value of the previous entry
             if ($lineIndents > $entryIndents) {
@@ -531,6 +556,9 @@ class YamlService
             self::rowIndentsOf($line) === self::rowIndentsOf($otherLine);
     }
 
+    /**
+     * @param string $value
+     */
     private static function removeQuotationMarks(string $value)
     {
         return str_replace(['"', "'"], '', $value);
@@ -563,6 +591,7 @@ class YamlService
                 $yamlLines[$openingLineNumber] .= "\n" . $yamlLine;
                 unset($yamlLines[$yamlLineNumber]);
                 $flowCollectionDepth += self::getFlowCollectionDepthChange($lineWithoutStrings);
+
                 if ($flowCollectionDepth <= 0) {
                     $openingLineNumber = null;
                 }
@@ -571,6 +600,7 @@ class YamlService
             }
 
             $flowCollectionDepth = self::getFlowCollectionDepthChange($lineWithoutStrings);
+
             if ($flowCollectionDepth > 0) {
                 $openingLineNumber = $yamlLineNumber;
             }

@@ -84,50 +84,54 @@ class YamlParser
             }
 
             // if line has zero counts of indents then it's highest parent and should be ended
-            if ($countOfRowIndents === 0) {
-                /**
-                 * find parent if line belong to array, if it exists then add one parent to count of parents variable, e.g.
-                 * foo:
-                 * - bar
-                 */
-                if (YamlService::isLineStartOfArrayWithKeyAndValue($trimmedLine)) {
-                    while ($key >= 0) {
-                        $prevLine = $yamlLines[$key];
-                        $countOfPrevRowIndents = YamlService::rowIndentsOf($prevLine);
-                        if (YamlService::isLineBlank($prevLine) || YamlService::isLineComment($prevLine)) {
-                            $key--;
-                            continue;
-                        }
-
-                        /**
-                         * 'qux' is highest parent, so skip this, e.g.
-                         * - foo:
-                         *      bar: baz
-                         * - qux:
-                         *      - quux: quuz
-                         */
-                        if ($countOfPrevRowIndents > $countOfCurrentRowIndents) {
-                            break;
-                        }
-
-                        if ($countOfPrevRowIndents === 0 &&
-                            $countOfPrevRowIndents === $countOfCurrentRowIndents &&
-                            YamlService::hasLineColon($prevLine) &&
-                            YamlService::hasLineValue($prevLine) === false
-                        ) {
-                            $countOfParents++;
-
-                            break;
-                        }
-
-                        $currentLine = $yamlLines[$key];
-                        $countOfCurrentRowIndents = YamlService::rowIndentsOf($currentLine);
-                        $key--;
-                    }
-                }
-
-                break;
+            if ($countOfRowIndents !== 0) {
+                continue;
             }
+
+            /**
+             * find parent if line belong to array, if it exists then add one parent to count of parents variable, e.g.
+             * foo:
+             * - bar
+             */
+            if (YamlService::isLineStartOfArrayWithKeyAndValue($trimmedLine)) {
+                while ($key >= 0) {
+                    $prevLine = $yamlLines[$key];
+                    $countOfPrevRowIndents = YamlService::rowIndentsOf($prevLine);
+
+                    if (YamlService::isLineBlank($prevLine) || YamlService::isLineComment($prevLine)) {
+                        $key--;
+
+                        continue;
+                    }
+
+                    /**
+                     * 'qux' is highest parent, so skip this, e.g.
+                     * - foo:
+                     *      bar: baz
+                     * - qux:
+                     *      - quux: quuz
+                     */
+                    if ($countOfPrevRowIndents > $countOfCurrentRowIndents) {
+                        break;
+                    }
+
+                    if ($countOfPrevRowIndents === 0 &&
+                        $countOfPrevRowIndents === $countOfCurrentRowIndents &&
+                        YamlService::hasLineColon($prevLine) &&
+                        YamlService::hasLineValue($prevLine) === false
+                    ) {
+                        $countOfParents++;
+
+                        break;
+                    }
+
+                    $currentLine = $yamlLines[$key];
+                    $countOfCurrentRowIndents = YamlService::rowIndentsOf($currentLine);
+                    $key--;
+                }
+            }
+
+            break;
         }
 
         return $countOfParents;
@@ -151,6 +155,7 @@ class YamlParser
             $currentLine = $yamlLine;
             $currentLineWithoutDash = str_replace('-', ' ', $yamlLine);
             $countOfCurrentRowIndents = YamlService::rowIndentsOf($currentLineWithoutDash);
+
             while ($key > 0) {
                 /**
                  * don't associate blank line to previous parent too, e.g.:
@@ -159,6 +164,7 @@ class YamlParser
                  *   -   baz: qux
                  */
                 $nextLine = YamlService::getNextNonCommentAndNonBlankLine($yamlLines, $key);
+
                 if ((YamlService::isLineBlank($yamlLines[$key]) || YamlService::isLineComment($yamlLines[$key])) &&
                     $nextLine !== null && YamlService::isLineStartOfArrayWithKeyAndValue(trim($nextLine)) &&
                     YamlService::rowIndentsOf($nextLine) === 0) {
@@ -205,8 +211,12 @@ class YamlParser
      * @param bool $isPrevLineArrayLine
      * @return bool
      */
-    private static function isPrevLineNextParent(bool $isArrayLine, int $countOfPrevRowIndents, int $countOfRowIndents, bool $isPrevLineArrayLine): bool
-    {
+    private static function isPrevLineNextParent(
+        bool $isArrayLine,
+        int $countOfPrevRowIndents,
+        int $countOfRowIndents,
+        bool $isPrevLineArrayLine,
+    ): bool {
         return self::isClassicHierarchy($isArrayLine, $countOfPrevRowIndents, $countOfRowIndents) ||
             self::isStartOfArray($isArrayLine, $countOfPrevRowIndents, $countOfRowIndents, $isPrevLineArrayLine) ||
             self::isStartOfArrayInArray($isArrayLine, $countOfPrevRowIndents, $countOfRowIndents, $isPrevLineArrayLine);
@@ -217,13 +227,15 @@ class YamlParser
      * @param int $countOfPrevRowIndents
      * @param int $countOfRowIndents
      * @return bool
-     *
      * @example
      * foo:
      *     bar: baz
      */
-    private static function isClassicHierarchy(bool $isArrayLine, int $countOfPrevRowIndents, int $countOfRowIndents): bool
-    {
+    private static function isClassicHierarchy(
+        bool $isArrayLine,
+        int $countOfPrevRowIndents,
+        int $countOfRowIndents,
+    ): bool {
         return $isArrayLine === false && $countOfPrevRowIndents < $countOfRowIndents;
     }
 
@@ -233,13 +245,16 @@ class YamlParser
      * @param int $countOfRowIndents
      * @param bool $isPrevLineArrayLine
      * @return bool
-     *
      * @example
      * foo:
      *     - bar: baz
      */
-    private static function isStartOfArray(bool $isArrayLine, int $countOfPrevRowIndents, int $countOfRowIndents, bool $isPrevLineArrayLine): bool
-    {
+    private static function isStartOfArray(
+        bool $isArrayLine,
+        int $countOfPrevRowIndents,
+        int $countOfRowIndents,
+        bool $isPrevLineArrayLine,
+    ): bool {
         return $isArrayLine && $countOfPrevRowIndents <= $countOfRowIndents && $isPrevLineArrayLine === false;
     }
 
@@ -249,14 +264,17 @@ class YamlParser
      * @param int $countOfRowIndents
      * @param bool $isPrevLineArrayLine
      * @return bool
-     *
      * @example
      * foo:
      *     - bar:
      *         - 'any text'
      */
-    private static function isStartOfArrayInArray(bool $isArrayLine, int $countOfPrevRowIndents, int $countOfRowIndents, bool $isPrevLineArrayLine): bool
-    {
+    private static function isStartOfArrayInArray(
+        bool $isArrayLine,
+        int $countOfPrevRowIndents,
+        int $countOfRowIndents,
+        bool $isPrevLineArrayLine,
+    ): bool {
         return $isArrayLine && $countOfPrevRowIndents < $countOfRowIndents && $isPrevLineArrayLine;
     }
 }

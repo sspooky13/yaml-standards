@@ -20,6 +20,7 @@ class YamlSpacesBetweenGroupsDataFactory
         foreach ($yamlLines as $key => $yamlLine) {
             if (YamlService::isLineComment($yamlLine)) {
                 $correctYamlLines[$key] = $yamlLine;
+
                 continue;
             }
 
@@ -43,8 +44,12 @@ class YamlSpacesBetweenGroupsDataFactory
      * @param int $currentLineLevel
      * @return int
      */
-    private function getLevelOfCurrentLine(int $key, array $yamlLines, int $previousCountOfIndents, int $currentLineLevel = 1): int
-    {
+    private function getLevelOfCurrentLine(
+        int $key,
+        array $yamlLines,
+        int $previousCountOfIndents,
+        int $currentLineLevel = 1,
+    ): int {
         $yamlLine = $yamlLines[$key];
         $countOfRowIndents = YamlService::rowIndentsOf($yamlLine);
         $key--;
@@ -94,6 +99,7 @@ class YamlSpacesBetweenGroupsDataFactory
         }
 
         $previousYamlLine = $correctYamlLines[$key];
+
         if (YamlService::rowIndentsOf($previousYamlLine) < YamlService::rowIndentsOf($yamlLine)) {
             return $correctYamlLines;
         }

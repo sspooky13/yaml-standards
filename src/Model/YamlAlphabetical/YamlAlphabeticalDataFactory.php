@@ -19,10 +19,7 @@ class YamlAlphabeticalDataFactory
 
     public const REGEX_VALUE_EMPTY_LINE = '/' . YamlParserLineData::EMPTY_LINE_DEFAULT_VALUE . '$/';
 
-    /**
-     * @var int
-     */
-    private static $index;
+    private static int $index;
 
     /**
      * @param string $pathToYamlFile
@@ -56,6 +53,7 @@ class YamlAlphabeticalDataFactory
             }
 
             $yamlKey = is_int($yamlKey) ? (string)$yamlKey : $yamlKey;
+
             if (preg_match(self::REGEX_KEY_COMMENT_OR_EMPTY_LINE_WITH_NUMBER_AT_END, $yamlKey) === 0 &&
                 preg_match(self::REGEX_KEY_EMPTY_ARRAY_WITH_NUMBER_AT_END, $yamlKey) === 0
             ) {
@@ -69,10 +67,12 @@ class YamlAlphabeticalDataFactory
                 self::$index++;
             }
 
-            if (is_array($yamlValue)) {
-                $result = self::createRightSortedYamlLines($yamlValue);
-                $rightSortedYamlLines = array_merge($rightSortedYamlLines, $result);
+            if (is_array($yamlValue) === false) {
+                continue;
             }
+
+            $result = self::createRightSortedYamlLines($yamlValue);
+            $rightSortedYamlLines = array_merge($rightSortedYamlLines, $result);
         }
 
         return $rightSortedYamlLines;

@@ -7,30 +7,15 @@ namespace YamlStandards\Model\Config;
 class YamlStandardConfigSingleData
 {
     /**
-     * @var string[]
-     */
-    private $pathToFiles;
-
-    /**
-     * @var string[]
-     */
-    private $pathToExcludedFiles;
-
-    /**
-     * @var \YamlStandards\Model\Config\YamlStandardConfigSingleStandardData[]
-     */
-    private $yamlStandardConfigsSingleStandardData;
-
-    /**
      * @param string[] $pathToFiles
      * @param string[] $pathToExcludedFiles
      * @param \YamlStandards\Model\Config\YamlStandardConfigSingleStandardData[] $yamlStandardConfigsSingleStandardData
      */
-    public function __construct(array $pathToFiles, array $pathToExcludedFiles, array $yamlStandardConfigsSingleStandardData)
-    {
-        $this->pathToFiles = $pathToFiles;
-        $this->pathToExcludedFiles = $pathToExcludedFiles;
-        $this->yamlStandardConfigsSingleStandardData = $yamlStandardConfigsSingleStandardData;
+    public function __construct(
+        private array $pathToFiles,
+        private array $pathToExcludedFiles,
+        private array $yamlStandardConfigsSingleStandardData,
+    ) {
     }
 
     /**

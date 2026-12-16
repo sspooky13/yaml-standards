@@ -1,9 +1,10 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace YamlStandards\Model\Component\Cache;
 
+use Override;
 use PHPUnit\Framework\TestCase;
 
 class NativeCacheTest extends TestCase
@@ -23,6 +24,7 @@ class NativeCacheTest extends TestCase
     private const PATH_TO_CACHE_DIRECTORY = __DIR__ . '/resource/temp/';
     private const PATH_TO_CACHE_FILE = self::PATH_TO_CACHE_DIRECTORY . NativeCache::CACHE_FILE_NAME;
 
+    #[Override]
     protected function setUp(): void
     {
         @unlink(self::PATH_TO_CACHE_FILE);

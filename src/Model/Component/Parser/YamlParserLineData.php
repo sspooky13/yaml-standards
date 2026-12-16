@@ -22,17 +22,14 @@ class YamlParserLineData
     /**
      * @var string[]
      */
-    private $parentKeys;
+    private array $parentKeys;
 
     /**
      * @var string|string[]
      */
-    private $value;
+    private string|array $value;
 
-    /**
-     * @var int
-     */
-    private $currentDashRowIndents;
+    private int $currentDashRowIndents;
 
     /**
      * @param string[] $fileLines
@@ -45,6 +42,7 @@ class YamlParserLineData
         $isCommentOrBlankLine = false;
         $line = $fileLines[$key];
         $this->currentDashRowIndents = YamlService::rowIndentsOf($line);
+
         if (YamlService::isLineBlank($line) || YamlService::isLineComment($line)) {
             $this->addCommentOrBlankLineAsKey($fileLines, $key);
             $isCommentOrBlankLine = true;
@@ -85,31 +83,33 @@ class YamlParserLineData
         $countOfCurrentRowIndents = YamlService::rowIndentsOf($currentLineWithoutDash);
         $countOfCurrentRowWithDashIndents = YamlService::rowIndentsOf($currentLine);
 
-        if (YamlService::isLineStartOfArrayWithKeyAndValue(trim($currentLine)) && YamlService::hasLineThreeDashesOnStartOfLine(trim($currentLine)) === false) {
-            if ($prevLine !== null) {
-                $prevLineWithoutDash = str_replace('-', ' ', $prevLine);
-                $countOfPrevRowIndents = YamlService::rowIndentsOf($prevLineWithoutDash);
+        if (YamlService::isLineStartOfArrayWithKeyAndValue(trim($currentLine)) === false || YamlService::hasLineThreeDashesOnStartOfLine(trim($currentLine))) {
+            return;
+        }
 
-                $isThereDashInParentKeys = array_filter($this->parentKeys, function ($key) {
-                    return strpos($key, self::KEY_EMPTY_ARRAY) !== false;
-                });
+        if ($prevLine !== null) {
+            $prevLineWithoutDash = str_replace('-', ' ', $prevLine);
+            $countOfPrevRowIndents = YamlService::rowIndentsOf($prevLineWithoutDash);
 
-                if (count($isThereDashInParentKeys) === 0 ||
-                    $countOfCurrentRowWithDashIndents < $this->currentDashRowIndents ||
-                    ($countOfCurrentRowWithDashIndents === 0 && (YamlService::isLineComment($prevLine) === false || YamlService::isLineNotBlank($prevLine)))
+            $isThereDashInParentKeys = array_filter($this->parentKeys, function ($key) {
+                return strpos($key, self::KEY_EMPTY_ARRAY) !== false;
+            });
+
+            if (count($isThereDashInParentKeys) === 0 ||
+                $countOfCurrentRowWithDashIndents < $this->currentDashRowIndents ||
+                ($countOfCurrentRowWithDashIndents === 0 && (YamlService::isLineComment($prevLine) === false || YamlService::isLineNotBlank($prevLine)))
+            ) {
+                if (YamlService::isLineStartOfArrayWithKeyAndValue(trim($prevLine)) === false ||
+                    ($countOfCurrentRowIndents !== $countOfPrevRowIndents && YamlService::areLinesArraySiblings($currentLine, $prevLine) === false)
                 ) {
-                    if ((YamlService::isLineStartOfArrayWithKeyAndValue(trim($currentLine)) && YamlService::isLineStartOfArrayWithKeyAndValue(trim($prevLine)) === false) ||
-                        (YamlService::isLineStartOfArrayWithKeyAndValue(trim($currentLine)) && YamlService::isLineStartOfArrayWithKeyAndValue(trim($prevLine)) && $countOfCurrentRowIndents !== $countOfPrevRowIndents && YamlService::areLinesArraySiblings($currentLine, $prevLine) === false)
-                        ) {
-                        $lineKey = self::KEY_EMPTY_ARRAY . $key;
-                        $this->parentKeys[] = $lineKey;
-                        $this->currentDashRowIndents = $countOfCurrentRowWithDashIndents;
-                    }
+                    $lineKey = self::KEY_EMPTY_ARRAY . $key;
+                    $this->parentKeys[] = $lineKey;
+                    $this->currentDashRowIndents = $countOfCurrentRowWithDashIndents;
                 }
-            } else {
-                $lineKey = self::KEY_EMPTY_ARRAY . $key;
-                $this->parentKeys[] = $lineKey;
             }
+        } else {
+            $lineKey = self::KEY_EMPTY_ARRAY . $key;
+            $this->parentKeys[] = $lineKey;
         }
     }
 
@@ -124,6 +124,7 @@ class YamlParserLineData
         $currentKey = $key;
         $arrayKeys = array_keys($fileLines);
         $lastKey = end($arrayKeys);
+
         while ($key < $lastKey) {
             $key++;
             $line = $fileLines[$key];
@@ -139,6 +140,7 @@ class YamlParserLineData
             */
             if (YamlService::hasLineOnlyOneDash($fileLines[$key])) {
                 $this->parentKeys[] = self::KEY_DASH . $currentKey;
+
                 break;
             }
 
@@ -162,7 +164,6 @@ class YamlParserLineData
      * Transform path to line value to hierarchy multidimensional path
      *
      * @return string[]
-     *
      * @example
      * $parentLineKeys = ['foo', 'bar', 'baz']
      * $line = 'fooBar'
@@ -209,6 +210,7 @@ class YamlParserLineData
         $currentLine = $fileLines[$key];
         $currentLineWithoutDash = str_replace('-', ' ', $currentLine);
         $countOfCurrentRowIndents = YamlService::rowIndentsOf($currentLineWithoutDash);
+
         if (YamlService::hasLineDashOnStartOfLine(trim($currentLine)) &&
             YamlService::hasLineThreeDashesOnStartOfLine(trim($currentLine)) === false &&
             YamlService::hasLineOnlyOneDash($currentLine)
@@ -284,6 +286,7 @@ class YamlParserLineData
             $nextLine = $fileLines[$key + 1];
             $nextLineWithoutDash = str_replace('-', ' ', $nextLine);
             $countOfNextRowIndents = YamlService::rowIndentsOf($nextLineWithoutDash);
+
             if ($countOfCurrentRowIndents < $countOfNextRowIndents && YamlService::areLinesArraySiblings($currentLine, $nextLine) === false) {
                 return [];
             }

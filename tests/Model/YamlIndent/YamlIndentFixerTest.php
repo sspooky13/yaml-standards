@@ -92,8 +92,10 @@ class YamlIndentFixerTest extends TestCase
      * @param bool $ignoreCommentsIndent
      * @return \YamlStandards\Model\Config\StandardParametersData
      */
-    private function getStandardsParametersData(string $indentsCommentsWithoutParent, bool $ignoreCommentsIndent): StandardParametersData
-    {
+    private function getStandardsParametersData(
+        string $indentsCommentsWithoutParent,
+        bool $ignoreCommentsIndent,
+    ): StandardParametersData {
         return new StandardParametersData(4, 4, 4, YamlStandardConfigDefinition::CONFIG_PARAMETERS_SERVICE_ALIASING_TYPE_VALUE_SHORT, $indentsCommentsWithoutParent, [], $ignoreCommentsIndent, YamlStandardConfigDefinition::CONFIG_PARAMETERS_SERVICE_ARGUMENT_TYPE_VALUE_GRADUALLY);
     }
 
@@ -102,8 +104,11 @@ class YamlIndentFixerTest extends TestCase
      * @param \YamlStandards\Model\Config\StandardParametersData $standardParametersData
      * @param string $pathToFixedFile
      */
-    protected function checkFile(string $pathToUnfixedFile, StandardParametersData $standardParametersData, string $pathToFixedFile): void
-    {
+    protected function checkFile(
+        string $pathToUnfixedFile,
+        StandardParametersData $standardParametersData,
+        string $pathToFixedFile,
+    ): void {
         $tempCorrectYamlFile = $this->getTempCorrectYamlFile();
 
         $yamlIndentFixer = new YamlIndentFixer();
@@ -120,8 +125,11 @@ class YamlIndentFixerTest extends TestCase
      * @param \YamlStandards\Model\Config\StandardParametersData $standardParametersData
      * @param array $pathToFixedFiles
      */
-    protected function checkFiles(array $pathToUnfixedFiles, StandardParametersData $standardParametersData, array $pathToFixedFiles): void
-    {
+    protected function checkFiles(
+        array $pathToUnfixedFiles,
+        StandardParametersData $standardParametersData,
+        array $pathToFixedFiles,
+    ): void {
         $tempCorrectYamlFile = $this->getTempCorrectYamlFile();
 
         $yamlIndentFixer = new YamlIndentFixer();

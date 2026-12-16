@@ -80,6 +80,7 @@ class FilesPathServiceTest extends TestCase
     private function arraysAreEqual(array $expectedPaths, array $actualPaths): bool
     {
         $differentBetweenArrays = array_diff($actualPaths, $expectedPaths);
+
         if (count($differentBetweenArrays) > 0) {
             return false;
         }

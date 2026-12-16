@@ -19,8 +19,13 @@ class YamlIndentDataFactory
      * @param bool $isCommentLine
      * @return string
      */
-    public function getRightFileLines(array $fileLines, int $key, StandardParametersData $standardParametersData, string $fileLine, bool $isCommentLine = false): string
-    {
+    public function getRightFileLines(
+        array $fileLines,
+        int $key,
+        StandardParametersData $standardParametersData,
+        string $fileLine,
+        bool $isCommentLine = false,
+    ): string {
         // return comment line with original indent
         if (YamlService::isLineComment($fileLine) && $standardParametersData->isIgnoreCommentsIndent()) {
             return $fileLine;
@@ -36,6 +41,7 @@ class YamlIndentDataFactory
 
         if (YamlService::isLineComment($fileLines[$key])) {
             $key++;
+
             return $this->getRightFileLines($fileLines, $key, $standardParametersData, $fileLine, true);
         }
 
@@ -64,6 +70,7 @@ class YamlIndentDataFactory
             */
             if ($isCommentLine && $lastFileRowKey !== $key) {
                 $key++;
+
                 return $this->getRightFileLines($fileLines, $key, $standardParametersData, $fileLine, true);
             }
 
@@ -119,6 +126,7 @@ class YamlIndentDataFactory
         if ($isCommentLine === false && (YamlService::isLineBlank($lineValue) || YamlService::isValueReuseVariable($trimmedLineValue))) {
             // fix situation when key is without value and is not parent, e.g.: "   foo:"
             $nextLine = array_key_exists($key + 1, $fileLines) ? $fileLines[$key + 1] : '';
+
             if (YamlService::rowIndentsOf($nextLine) > $countOfRowIndents) {
                 $countOfParents = YamlParser::getCountOfParentsForLine($fileLines, $key);
 
@@ -155,7 +163,7 @@ class YamlIndentDataFactory
         string $trimmedLine,
         int $countOfRowIndents,
         string $line,
-        int $countOfIndents
+        int $countOfIndents,
     ): string {
         // line is directive
         if (YamlService::hasLineThreeDashesOnStartOfLine($trimmedLine)) {
@@ -200,12 +208,12 @@ class YamlIndentDataFactory
                 $prevLine = preg_replace('/-/', ' ', $prevLine, 1); // replace '-' for space
             }
 
-            if (YamlService::rowIndentsOf($prevLine) === YamlService::rowIndentsOf($line)) {
-                if (YamlService::isLineStartOfArrayWithKeyAndValue($trimmedPrevLine)) {
-                    return true;
-                }
-            } else {
+            if (YamlService::rowIndentsOf($prevLine) !== YamlService::rowIndentsOf($line)) {
                 break;
+            }
+
+            if (YamlService::isLineStartOfArrayWithKeyAndValue($trimmedPrevLine)) {
+                return true;
             }
         }
 
@@ -223,8 +231,14 @@ class YamlIndentDataFactory
      * @param bool $isCommentLine
      * @return string
      */
-    private function getCorrectLineForArrayWithKeyAndValue(string $line, array $fileLines, int $key, int $countOfIndents, string $fileLine, bool $isCommentLine): string
-    {
+    private function getCorrectLineForArrayWithKeyAndValue(
+        string $line,
+        array $fileLines,
+        int $key,
+        int $countOfIndents,
+        string $fileLine,
+        bool $isCommentLine,
+    ): string {
         $lineWithReplacedDashToSpace = preg_replace('/-/', ' ', $line, 1);
         $trimmedLineWithoutDash = trim($lineWithReplacedDashToSpace);
 
@@ -232,6 +246,7 @@ class YamlIndentDataFactory
         $correctIndentsOnStartOfLine = YamlService::createCorrectIndentsByCountOfIndents($countOfParents * $countOfIndents);
 
         $trimmedFileLine = trim($fileLine);
+
         if ($isCommentLine) {
             return $correctIndentsOnStartOfLine . $trimmedFileLine;
         }

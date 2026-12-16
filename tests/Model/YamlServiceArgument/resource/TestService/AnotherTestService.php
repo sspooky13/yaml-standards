@@ -7,24 +7,11 @@ namespace YamlStandards\Model\YamlServiceArgument\resource\TestService;
 class AnotherTestService
 {
     /**
-     * @var object
+     * @param object $service1
+     * @param object $service2
+     * @param object $service3
      */
-    private $service1;
-
-    /**
-     * @var object
-     */
-    private $service2;
-
-    /**
-     * @var object
-     */
-    private $service3;
-
-    public function __construct(object $service1, object $service2, object $service3)
+    public function __construct(private object $service1, private object $service2, private object $service3)
     {
-        $this->service1 = $service1;
-        $this->service2 = $service2;
-        $this->service3 = $service3;
     }
 }
