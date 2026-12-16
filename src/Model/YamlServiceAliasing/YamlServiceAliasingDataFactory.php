@@ -33,31 +33,37 @@ class YamlServiceAliasingDataFactory
      * @param \YamlStandards\Model\Config\StandardParametersData $standardParametersData
      * @return string[]
      */
-    public static function getCorrectYamlLines(array $yamlLines, array $yamlParsedData, StandardParametersData $standardParametersData): array
-    {
+    public static function getCorrectYamlLines(
+        array $yamlLines,
+        array $yamlParsedData,
+        StandardParametersData $standardParametersData,
+    ): array {
         foreach ($yamlLines as $key => $yamlLine) {
             $type = $standardParametersData->getServiceAliasingType();
-            if (self::isLineOppositeAliasByType($yamlLine, $type) &&
-                self::belongLineToServices($yamlLines, $key) &&
-                self::isAliasStandalone($yamlLines, $yamlParsedData, $key, $type)
-            ) {
-                $explodedLine = explode(':', $yamlLine);
-                [$lineKey, $lineValue] = $explodedLine;
-                $trimmedLineValue = trim($lineValue);
-                $replacedLineValue = str_replace(['@', '\'', '"'], '', $trimmedLineValue);
 
-                if ($type === YamlStandardConfigDefinition::CONFIG_PARAMETERS_SERVICE_ALIASING_TYPE_VALUE_SHORT) {
-                    $key--;
-                    $prevYamlLine = $yamlLines[$key];
-                    $yamlLines[$key] = $prevYamlLine . ' \'@' . $replacedLineValue . '\'';
-                    unset($yamlLines[$key + 1]); // remove `alias:` line
-                } else {
-                    $countOfRowIndents = YamlService::rowIndentsOf($yamlLine);
-                    $nextIndents = $standardParametersData->getIndents(); // `alias:` is child so I need add extra indents
-                    $indents = YamlService::createCorrectIndentsByCountOfIndents($countOfRowIndents + $nextIndents);
-                    $yamlLines[$key] = $lineKey . ':';
-                    $yamlLines[$key . 'alias'] = $indents . 'alias: ' . $replacedLineValue;
-                }
+            if (self::isLineOppositeAliasByType($yamlLine, $type) === false ||
+                self::belongLineToServices($yamlLines, $key) === false ||
+                self::isAliasStandalone($yamlLines, $yamlParsedData, $key, $type) === false
+            ) {
+                continue;
+            }
+
+            $explodedLine = explode(':', $yamlLine);
+            [$lineKey, $lineValue] = $explodedLine;
+            $trimmedLineValue = trim($lineValue);
+            $replacedLineValue = str_replace(['@', '\'', '"'], '', $trimmedLineValue);
+
+            if ($type === YamlStandardConfigDefinition::CONFIG_PARAMETERS_SERVICE_ALIASING_TYPE_VALUE_SHORT) {
+                $key--;
+                $prevYamlLine = $yamlLines[$key];
+                $yamlLines[$key] = $prevYamlLine . ' \'@' . $replacedLineValue . '\'';
+                unset($yamlLines[$key + 1]); // remove `alias:` line
+            } else {
+                $countOfRowIndents = YamlService::rowIndentsOf($yamlLine);
+                $nextIndents = $standardParametersData->getIndents(); // `alias:` is child so I need add extra indents
+                $indents = YamlService::createCorrectIndentsByCountOfIndents($countOfRowIndents + $nextIndents);
+                $yamlLines[$key] = $lineKey . ':';
+                $yamlLines[$key . 'alias'] = $indents . 'alias: ' . $replacedLineValue;
             }
         }
 
@@ -139,15 +145,11 @@ class YamlServiceAliasingDataFactory
             $hasNextRowLessCountOfIndentsAsCurrent = $countOfNextRowIndents < $countOfCurrentRowIndents;
         }
 
-        if ($countOfPrevRowIndents < $countOfCurrentRowIndents &&
+        return $countOfPrevRowIndents < $countOfCurrentRowIndents &&
             $hasNextRowLessCountOfIndentsAsCurrent &&
             YamlService::hasLineColon($prevYamlLine) &&
             YamlService::hasLineValue($prevYamlLine) === false &&
             strpos($prevYamlLine, 'arguments:') === false
-        ) {
-            return true;
-        }
-
-        return false;
+        ;
     }
 }

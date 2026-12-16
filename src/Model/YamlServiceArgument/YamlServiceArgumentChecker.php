@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace YamlStandards\Model\YamlServiceArgument;
 
-use SebastianBergmann\Diff\Differ;
-use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
+use Override;
 use YamlStandards\Model\AbstractChecker;
+use YamlStandards\Model\Component\DifferFactory;
 use YamlStandards\Model\Config\StandardParametersData;
 use YamlStandards\Model\YamlServiceAliasing\YamlServiceAliasingDataFactory;
 use YamlStandards\Result\Result;
@@ -16,6 +16,12 @@ use YamlStandards\Result\Result;
  */
 class YamlServiceArgumentChecker extends AbstractChecker
 {
+    /**
+     * @param string $pathToFile
+     * @param \YamlStandards\Model\Config\StandardParametersData $standardParametersData
+     * @return \YamlStandards\Result\Result
+     */
+    #[Override]
     public function check(string $pathToFile, StandardParametersData $standardParametersData): Result
     {
         $yamlContent = file_get_contents($pathToFile);
@@ -33,7 +39,7 @@ class YamlServiceArgumentChecker extends AbstractChecker
             return new Result($pathToFile, Result::RESULT_CODE_OK);
         }
 
-        $differ = new Differ(new UnifiedDiffOutputBuilder());
+        $differ = DifferFactory::create();
         $diffBetweenStrings = $differ->diff($yamlContent, $correctYamlContent);
 
         return new Result($pathToFile, Result::RESULT_CODE_INVALID_FILE_SYNTAX, $diffBetweenStrings, true);

@@ -15,5 +15,9 @@ interface FixerInterface
      * @param \YamlStandards\Model\Config\StandardParametersData $standardParametersData
      * @return \YamlStandards\Result\Result
      */
-    public function fix(string $pathToFile, string $pathToDumpFixedFile, StandardParametersData $standardParametersData): Result;
+    public function fix(
+        string $pathToFile,
+        string $pathToDumpFixedFile,
+        StandardParametersData $standardParametersData,
+    ): Result;
 }

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace YamlStandards\Model\YamlEmptyLineAtEnd;
 
-use SebastianBergmann\Diff\Differ;
-use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
+use Override;
 use YamlStandards\Model\AbstractChecker;
+use YamlStandards\Model\Component\DifferFactory;
 use YamlStandards\Model\Config\StandardParametersData;
 use YamlStandards\Result\Result;
 
@@ -16,8 +16,9 @@ use YamlStandards\Result\Result;
 class YamlEmptyLineAtEndChecker extends AbstractChecker
 {
     /**
-     * @inheritDoc
+     * {@inheritdoc}
      */
+    #[Override]
     public function check(string $pathToFile, StandardParametersData $standardParametersData): Result
     {
         $yamlContent = file_get_contents($pathToFile);
@@ -31,15 +32,16 @@ class YamlEmptyLineAtEndChecker extends AbstractChecker
             return new Result($pathToFile, Result::RESULT_CODE_OK);
         }
 
-        $differ = new Differ(new UnifiedDiffOutputBuilder());
+        $differ = DifferFactory::create();
         $diffBetweenStrings = $differ->diff($yamlContent, $correctYamlContent);
 
         return new Result($pathToFile, Result::RESULT_CODE_INVALID_FILE_SYNTAX, $diffBetweenStrings, true);
     }
 
     /**
-     * @inheritDoc
+     * {@inheritdoc}
      */
+    #[Override]
     protected function runCheckYamlFileIsValid(string $pathToYamlFile): void
     {
     }

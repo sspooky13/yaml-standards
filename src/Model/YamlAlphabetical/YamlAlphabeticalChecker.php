@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace YamlStandards\Model\YamlAlphabetical;
 
-use SebastianBergmann\Diff\Differ;
-use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
+use Override;
 use Symfony\Component\Yaml\Yaml;
 use YamlStandards\Model\AbstractChecker;
+use YamlStandards\Model\Component\DifferFactory;
 use YamlStandards\Model\Config\StandardParametersData;
 use YamlStandards\Result\Result;
 
@@ -17,8 +17,9 @@ use YamlStandards\Result\Result;
 class YamlAlphabeticalChecker extends AbstractChecker
 {
     /**
-     * @inheritDoc
+     * {@inheritdoc}
      */
+    #[Override]
     public function check(string $pathToFile, StandardParametersData $standardParametersData): Result
     {
         $fileContent = file_get_contents($pathToFile);
@@ -32,7 +33,7 @@ class YamlAlphabeticalChecker extends AbstractChecker
             return new Result($pathToFile, Result::RESULT_CODE_OK);
         }
 
-        $differ = new Differ(new UnifiedDiffOutputBuilder());
+        $differ = DifferFactory::create();
         $diffBetweenStrings = $differ->diff($fileContent, $rightFileContent);
 
         return new Result($pathToFile, Result::RESULT_CODE_INVALID_FILE_SYNTAX, $diffBetweenStrings);

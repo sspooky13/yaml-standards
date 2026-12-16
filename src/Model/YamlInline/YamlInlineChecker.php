@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace YamlStandards\Model\YamlInline;
 
-use SebastianBergmann\Diff\Differ;
-use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
+use Override;
 use Symfony\Component\Yaml\Yaml;
 use YamlStandards\Model\AbstractChecker;
+use YamlStandards\Model\Component\DifferFactory;
 use YamlStandards\Model\Component\YamlService;
 use YamlStandards\Model\Config\StandardParametersData;
 use YamlStandards\Result\Result;
@@ -18,8 +18,9 @@ use YamlStandards\Result\Result;
 class YamlInlineChecker extends AbstractChecker
 {
     /**
-     * @inheritDoc
+     * {@inheritdoc}
      */
+    #[Override]
     public function check(string $pathToFile, StandardParametersData $standardParametersData): Result
     {
         $yamlArrayData = YamlService::getYamlData($pathToFile);
@@ -30,8 +31,9 @@ class YamlInlineChecker extends AbstractChecker
         $yamlLines = explode("\n", $yamlContent);
         $lastYamlElement = end($yamlLines);
         $filteredYamlLines = array_filter($yamlLines, [YamlService::class, 'isLineNotBlank']);
-        $filteredYamlLines = array_filter($filteredYamlLines, [__CLASS__, 'removeCommentLine']);
-        $filteredYamlLines = array_map([__CLASS__, 'removeComments'], $filteredYamlLines);
+        $filteredYamlLines = array_filter($filteredYamlLines, $this->removeCommentLine(...));
+        $filteredYamlLines = array_map($this->removeComments(...), $filteredYamlLines);
+
         if (YamlService::isLineBlank($lastYamlElement)) {
             $filteredYamlLines[] = '';
         }
@@ -42,7 +44,7 @@ class YamlInlineChecker extends AbstractChecker
             return new Result($pathToFile, Result::RESULT_CODE_OK);
         }
 
-        $differ = new Differ(new UnifiedDiffOutputBuilder());
+        $differ = DifferFactory::create();
         $diffBetweenStrings = $differ->diff($filteredYamlFile, $yamlStringData);
 
         return new Result($pathToFile, Result::RESULT_CODE_INVALID_FILE_SYNTAX, $diffBetweenStrings);

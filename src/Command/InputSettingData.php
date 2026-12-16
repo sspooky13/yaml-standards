@@ -8,30 +8,15 @@ use Symfony\Component\Console\Input\InputInterface;
 
 class InputSettingData
 {
-    /**
-     * @var string
-     */
-    private $pathToConfigFile;
+    private string $pathToConfigFile;
 
-    /**
-     * @var bool
-     */
-    private $fixEnabled;
+    private bool $fixEnabled;
 
-    /**
-     * @var string
-     */
-    private $pathToCacheDir;
+    private string $pathToCacheDir;
 
-    /**
-     * @var bool
-     */
-    private $disableCache;
+    private bool $disableCache;
 
-    /**
-     * @var bool
-     */
-    private $disableProgressBar;
+    private bool $disableProgressBar;
 
     /**
      * @param \Symfony\Component\Console\Input\InputInterface $input

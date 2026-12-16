@@ -1,9 +1,10 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace YamlStandards\Model\Component\Cache;
 
+use Override;
 use YamlStandards\Model\Component\Cache\Exception\CustomPathToCacheDirectoryNotFound;
 
 class NativeCache implements CacheInterface
@@ -12,10 +13,11 @@ class NativeCache implements CacheInterface
     public const CONFIG_NUMBER_FOR_CONFIG_FILE = 0;
 
     /**
-     * @inheritDoc
+     * {@inheritdoc}
      *
      * @throws \YamlStandards\Model\Component\Cache\Exception\CustomPathToCacheDirectoryNotFound
      */
+    #[Override]
     public function getCachedPathToFiles(array $pathToFiles, int $configNumber, string $pathToCacheDir): array
     {
         if (is_dir($pathToCacheDir) === false) {
@@ -34,6 +36,7 @@ class NativeCache implements CacheInterface
         }
 
         $changedFiles = [];
+
         foreach ($pathToFiles as $pathToFile) {
             if (array_key_exists($pathToFile, $filesModifiedTimeIndexedByPathToFileAndConfigNumber[$configNumber])) {
                 if (filemtime($pathToFile) !== $filesModifiedTimeIndexedByPathToFileAndConfigNumber[$configNumber][$pathToFile]) {
@@ -48,10 +51,11 @@ class NativeCache implements CacheInterface
     }
 
     /**
-     * @inheritDoc
+     * {@inheritdoc}
      *
      * @throws \YamlStandards\Model\Component\Cache\Exception\CustomPathToCacheDirectoryNotFound
      */
+    #[Override]
     public function cacheFiles(array $pathToFiles, int $configNumber, string $pathToCacheDir): void
     {
         $filesModifiedTimeIndexedByPathToFileAndConfigNumber = [[]];
@@ -72,10 +76,11 @@ class NativeCache implements CacheInterface
     }
 
     /**
-     * @inheritDoc
+     * {@inheritdoc}
      *
      * @throws \YamlStandards\Model\Component\Cache\Exception\CustomPathToCacheDirectoryNotFound
      */
+    #[Override]
     public function deleteCacheFileIfConfigFileWasChanged(string $pathToConfigFile, string $pathToCacheDir): void
     {
         if (count($this->getCachedPathToFiles([$pathToConfigFile], self::CONFIG_NUMBER_FOR_CONFIG_FILE, $pathToCacheDir)) > 0) {

@@ -47,6 +47,7 @@ class YamlServiceArgumentCheckerTest extends TestCase
             $result = $yamlServiceArgumentChecker->check($pathToFile, $standardParametersDataGradually);
             $this->assertSame(Result::RESULT_CODE_OK, $result->getResultCode());
         }
+
         foreach ($pathToSpecificallyFiles as $pathToFile) {
             $result = $yamlServiceArgumentChecker->check($pathToFile, $standardParametersDataSpecifically);
             $this->assertSame(Result::RESULT_CODE_OK, $result->getResultCode());

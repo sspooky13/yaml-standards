@@ -15,8 +15,11 @@ abstract class AbstractFixer extends AbstractStandards implements FixerInterface
      * @param \YamlStandards\Model\Config\StandardParametersData $standardParametersData
      * @return \YamlStandards\Result\Result
      */
-    public function runFix(string $pathToFile, string $pathToDumpFixedFile, StandardParametersData $standardParametersData): Result
-    {
+    public function runFix(
+        string $pathToFile,
+        string $pathToDumpFixedFile,
+        StandardParametersData $standardParametersData,
+    ): Result {
         $this->runCheckYamlFileIsValid($pathToFile);
 
         return $this->fix($pathToFile, $pathToDumpFixedFile, $standardParametersData);

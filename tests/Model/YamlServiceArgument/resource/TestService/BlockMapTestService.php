@@ -7,15 +7,9 @@ namespace YamlStandards\Model\YamlServiceArgument\resource\TestService;
 class BlockMapTestService
 {
     /**
-     * @var array
-     */
-    private $filesystems;
-
-    /**
      * @param array $filesystems
      */
-    public function __construct(array $filesystems)
+    public function __construct(private array $filesystems)
     {
-        $this->filesystems = $filesystems;
     }
 }

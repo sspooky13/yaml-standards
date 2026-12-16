@@ -109,11 +109,6 @@
             <arg value="--clear-cache"/>
             <arg path="${path.src}"/>
             <arg path="${path.tests}"/>
-            <arg path="${path.root}/CHANGELOG.md"/>
-            <arg path="${path.root}/README.md"/>
-            <arg path="${path.root}/.github/PULL_REQUEST_TEMPLATE.md"/>
-            <arg path="${path.root}/.github/ISSUE_TEMPLATE/1_Bug_report.md"/>
-            <arg path="${path.root}/.github/ISSUE_TEMPLATE/2_Feature_request.md"/>
         </exec>
     </target>
 
@@ -122,11 +117,6 @@
             <arg value="check"/>
             <arg path="${path.src}"/>
             <arg path="${path.tests}"/>
-            <arg path="${path.root}/CHANGELOG.md"/>
-            <arg path="${path.root}/README.md"/>
-            <arg path="${path.root}/.github/PULL_REQUEST_TEMPLATE.md"/>
-            <arg path="${path.root}/.github/ISSUE_TEMPLATE/1_Bug_report.md"/>
-            <arg path="${path.root}/.github/ISSUE_TEMPLATE/2_Feature_request.md"/>
         </exec>
     </target>
 
@@ -137,11 +127,6 @@
             <arg value="--fix"/>
             <arg path="${path.src}"/>
             <arg path="${path.tests}"/>
-            <arg path="${path.root}/CHANGELOG.md"/>
-            <arg path="${path.root}/README.md"/>
-            <arg path="${path.root}/.github/PULL_REQUEST_TEMPLATE.md"/>
-            <arg path="${path.root}/.github/ISSUE_TEMPLATE/1_Bug_report.md"/>
-            <arg path="${path.root}/.github/ISSUE_TEMPLATE/2_Feature_request.md"/>
         </exec>
     </target>
 
@@ -151,11 +136,6 @@
             <arg value="--fix"/>
             <arg path="${path.src}"/>
             <arg path="${path.tests}"/>
-            <arg path="${path.root}/CHANGELOG.md"/>
-            <arg path="${path.root}/README.md"/>
-            <arg path="${path.root}/.github/PULL_REQUEST_TEMPLATE.md"/>
-            <arg path="${path.root}/.github/ISSUE_TEMPLATE/1_Bug_report.md"/>
-            <arg path="${path.root}/.github/ISSUE_TEMPLATE/2_Feature_request.md"/>
         </exec>
     </target>
 

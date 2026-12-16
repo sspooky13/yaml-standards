@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace YamlStandards\Command;
 
+use Override;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -31,8 +32,12 @@ class YamlCommand extends Command
     // fixers run again while file is changing, because one fixer can change result of another, limit protects against fixers changing file back and forth
     private const MAX_COUNT_OF_FIX_ROUNDS = 10;
 
-    protected static $defaultName = self::COMMAND_NAME;
+    /**
+     * @var string
+     */
+    protected static $defaultName = self::COMMAND_NAME; // native type can't be defined, because parent property in Symfony 5.4 and 6.4 has no type
 
+    #[Override]
     protected function configure(): void
     {
         $this
@@ -46,8 +51,9 @@ class YamlCommand extends Command
     }
 
     /**
-     * @inheritDoc
+     * {@inheritdoc}
      */
+    #[Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $inputSettingData = new InputSettingData($input);
@@ -69,11 +75,14 @@ class YamlCommand extends Command
 
             $filesToCache = [];
             $cachedPathToFiles = $cache->getCachedPathToFiles($yamlStandardConfigSingleData->getPathToFiles(), $configNumber, $pathToCacheDir);
+
             foreach ($cachedPathToFiles as $pathToFile) {
                 $fileResults = [];
+
                 if ($this->isFileExcluded($pathToFile, $yamlStandardConfigSingleData->getPathToExcludedFiles())) {
                     $filesToCache[] = $pathToFile;
                     $progressBar->advance();
+
                     continue;
                 }
 
@@ -81,6 +90,7 @@ class YamlCommand extends Command
                     $message = 'File is not readable.';
                     $results[] = [new Result($pathToFile, Result::RESULT_CODE_GENERAL_ERROR, $message)];
                     $progressBar->advance();
+
                     continue;
                 }
 
@@ -126,6 +136,7 @@ class YamlCommand extends Command
     private function printOutput(OutputInterface $output, array $results): int
     {
         $output->writeln(PHP_EOL);
+
         foreach ($results as $result) {
             if ($result->getResultCode() !== Result::RESULT_CODE_OK) {
                 $output->writeln(sprintf('FILE: %s', $result->getPathToFile()));
@@ -148,11 +159,7 @@ class YamlCommand extends Command
      */
     private function isFileExcluded(string $pathToFile, array $pathToExcludedFiles): bool
     {
-        if (in_array($pathToFile, $pathToExcludedFiles, true)) {
-            return true;
-        }
-
-        return false;
+        return in_array($pathToFile, $pathToExcludedFiles, true);
     }
 
     /**
@@ -163,16 +170,19 @@ class YamlCommand extends Command
     private function fixFile(string $pathToFile, array $yamlStandardConfigsSingleStandardData): array
     {
         $fileResults = [];
+
         for ($round = 1; $round <= self::MAX_COUNT_OF_FIX_ROUNDS; $round++) {
             $fileContentBeforeRound = file_get_contents($pathToFile);
 
             foreach ($yamlStandardConfigsSingleStandardData as $yamlStandardConfigSingleCheckerData) {
                 $fixer = $yamlStandardConfigSingleCheckerData->getFixer();
+
                 if ($fixer === null) {
                     continue;
                 }
 
                 $result = $fixer->runFix($pathToFile, $pathToFile, $yamlStandardConfigSingleCheckerData->getStandardParametersData());
+
                 // from next rounds report only what was fixed again
                 if ($round === 1 || $result->getResultCode() !== Result::RESULT_CODE_OK) {
                     $fileResults[] = $result;

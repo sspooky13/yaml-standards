@@ -7,46 +7,6 @@ namespace YamlStandards\Model\Config;
 class StandardParametersData
 {
     /**
-     * @var int
-     */
-    private $depth;
-
-    /**
-     * @var int
-     */
-    private $indents;
-
-    /**
-     * @var int
-     */
-    private $level;
-
-    /**
-     * @var string
-     */
-    private $serviceAliasingType;
-
-    /**
-     * @var string
-     */
-    private $indentsCommentsWithoutParent;
-
-    /**
-     * @var string[]
-     */
-    private $alphabeticalPrioritizedKeys;
-
-    /**
-     * @var bool
-     */
-    private $ignoreCommentsIndent;
-
-    /**
-     * @var string
-     */
-    private $serviceArgumentType;
-
-    /**
      * @param int $depth
      * @param int $indents
      * @param int $level
@@ -57,23 +17,15 @@ class StandardParametersData
      * @param string $serviceArgumentType
      */
     public function __construct(
-        int $depth,
-        int $indents,
-        int $level,
-        string $serviceAliasingType,
-        string $indentsCommentsWithoutParent,
-        array $alphabeticalPrioritizedKeys,
-        bool $ignoreCommentsIndent,
-        string $serviceArgumentType
+        private int $depth,
+        private int $indents,
+        private int $level,
+        private string $serviceAliasingType,
+        private string $indentsCommentsWithoutParent,
+        private array $alphabeticalPrioritizedKeys,
+        private bool $ignoreCommentsIndent,
+        private string $serviceArgumentType,
     ) {
-        $this->depth = $depth;
-        $this->indents = $indents;
-        $this->level = $level;
-        $this->serviceAliasingType = $serviceAliasingType;
-        $this->indentsCommentsWithoutParent = $indentsCommentsWithoutParent;
-        $this->alphabeticalPrioritizedKeys = $alphabeticalPrioritizedKeys;
-        $this->ignoreCommentsIndent = $ignoreCommentsIndent;
-        $this->serviceArgumentType = $serviceArgumentType;
     }
 
     /**

@@ -7,22 +7,16 @@ namespace YamlStandards\Model\YamlServiceArgument\resource\TestService;
 class VariadicArgumentsTestService
 {
     /**
-     * @var string
-     */
-    private $name;
-
-    /**
      * @var object[]
      */
-    private $handlers;
+    private array $handlers;
 
     /**
      * @param string $name
      * @param object ...$handlers
      */
-    public function __construct(string $name, object ...$handlers)
+    public function __construct(private string $name, object ...$handlers)
     {
-        $this->name = $name;
         $this->handlers = $handlers;
     }
 }

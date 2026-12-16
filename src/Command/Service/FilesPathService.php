@@ -13,6 +13,7 @@ class FilesPathService
     public static function getPathToFiles(array $patterns): array
     {
         $pathToFiles = [[]];
+
         foreach ($patterns as $pattern) {
             if (is_file($pattern)) {
                 $pathToFiles[] = [$pattern];
@@ -30,8 +31,7 @@ class FilesPathService
     /**
      * @param string $pattern
      * @return string[]
-     *
-     * @link https://www.php.net/manual/en/function.glob.php#106595
+     * @see https://www.php.net/manual/en/function.glob.php#106595
      */
     private static function globRecursive(string $pattern): array
     {

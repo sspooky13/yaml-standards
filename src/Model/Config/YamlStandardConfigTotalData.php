@@ -7,16 +7,10 @@ namespace YamlStandards\Model\Config;
 class YamlStandardConfigTotalData
 {
     /**
-     * @var \YamlStandards\Model\Config\YamlStandardConfigSingleData[]
-     */
-    private $yamlStandardConfigsSingleData;
-
-    /**
      * @param \YamlStandards\Model\Config\YamlStandardConfigSingleData[] $yamlStandardConfigsSingleData
      */
-    public function __construct(array $yamlStandardConfigsSingleData)
+    public function __construct(private array $yamlStandardConfigsSingleData)
     {
-        $this->yamlStandardConfigsSingleData = $yamlStandardConfigsSingleData;
     }
 
     /**

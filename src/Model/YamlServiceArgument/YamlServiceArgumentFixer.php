@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace YamlStandards\Model\YamlServiceArgument;
 
-use SebastianBergmann\Diff\Differ;
-use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
+use Override;
 use YamlStandards\Model\AbstractFixer;
+use YamlStandards\Model\Component\DifferFactory;
 use YamlStandards\Model\Config\StandardParametersData;
 use YamlStandards\Model\YamlServiceAliasing\YamlServiceAliasingDataFactory;
 use YamlStandards\Result\Result;
@@ -16,8 +16,18 @@ use YamlStandards\Result\Result;
  */
 class YamlServiceArgumentFixer extends AbstractFixer
 {
-    public function fix(string $pathToFile, string $pathToDumpFixedFile, StandardParametersData $standardParametersData): Result
-    {
+    /**
+     * @param string $pathToFile
+     * @param string $pathToDumpFixedFile
+     * @param \YamlStandards\Model\Config\StandardParametersData $standardParametersData
+     * @return \YamlStandards\Result\Result
+     */
+    #[Override]
+    public function fix(
+        string $pathToFile,
+        string $pathToDumpFixedFile,
+        StandardParametersData $standardParametersData,
+    ): Result {
         $yamlContent = file_get_contents($pathToFile);
         $yamlContent = str_replace("\r", '', $yamlContent); // remove carriage returns
         $yamlLines = explode("\n", $yamlContent);
@@ -35,7 +45,7 @@ class YamlServiceArgumentFixer extends AbstractFixer
 
         file_put_contents($pathToDumpFixedFile, $correctYamlContent);
 
-        $differ = new Differ(new UnifiedDiffOutputBuilder());
+        $differ = DifferFactory::create();
         $diffBetweenStrings = $differ->diff($yamlContent, $correctYamlContent);
 
         return new Result($pathToFile, Result::RESULT_CODE_FIXED_INVALID_FILE_SYNTAX, $diffBetweenStrings);

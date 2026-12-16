@@ -31,6 +31,7 @@ class YamlParserService
             if (YamlService::isLineNotBlank($line) && YamlService::isLineComment($line) === false) {
                 $countOfRowIndents = YamlService::rowIndentsOf($line);
                 $indents = YamlService::createCorrectIndentsByCountOfIndents($countOfRowIndents);
+
                 break;
             }
         }
