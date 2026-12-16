@@ -7,6 +7,7 @@
 ### Changed
 - diff output of standards shows line numbers in hunk header, e.g. `@@ -3,4 +3,4 @@` instead of `@@ @@`
 - [#92] updated dev dependencies (PHPUnit 12/13, PHPStan 2, Phing 3, Shopsys coding standards 18 with ECS config in `ecs.php`), Thanks to [@bnowak] for start
+- CI: build on PHP 8.3, 8.4, 8.5 and Symfony 5.4, 6.4, 7.4, 8
 
 ### Removed
 - [#93] dropped support PHP 8.2 and lower
