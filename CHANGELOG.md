@@ -1,6 +1,13 @@
 # Changelog
 
 ## [Unreleased]
+### Added
+- added support for sebastian/diff version 8
+
+### Removed
+- [#93] dropped support PHP 8.2 and lower
+- [#93] dropped support Symfony 4, Symfony 5.3 and lower, Symfony 6.3 and lower and Symfony 7.3 and lower, only LTS versions 5.4 and 6.4 and versions 7.4 and 8 are supported
+- [#93] dropped support sebastian/diff version 3
 
 ## [9.3.0]
 ### Added
@@ -299,6 +306,7 @@ patchesJson6902:
 [@PetrHeinz]: https://github.com/PetrHeinz
 
 [#97]: https://github.com/sspooky13/yaml-standards/issues/97
+[#93]: https://github.com/sspooky13/yaml-standards/issues/93
 [#96]: https://github.com/sspooky13/yaml-standards/issues/96
 [#95]: https://github.com/sspooky13/yaml-standards/issues/95
 [#94]: https://github.com/sspooky13/yaml-standards/issues/94
