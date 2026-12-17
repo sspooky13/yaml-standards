@@ -10,7 +10,7 @@ build:
         coverage:
             tests:
                 override:
-                    -   command: 'vendor/bin/phpunit --coverage-clover=some-file'
+                    -   command: 'XDEBUG_MODE=coverage vendor/bin/phpunit --coverage-clover=some-file'
                         coverage:
                             file: 'some-file'
                             format: 'clover'
