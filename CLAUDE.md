@@ -82,7 +82,7 @@ Each standard has its own namespace with Checker, Fixer, and DataFactory:
 - Standards can be selectively enabled/disabled via configuration
 - File discovery supports glob patterns and exclusions
 - Caching is enabled by default but can be disabled with `--no-cache`
-- Exit codes follow bit flags: 0=OK, 1=syntax errors, 2=general errors
+- Exit code is the highest code of all checked files: 0=OK (or fixed), 1=file does not respect standards, 2=general error (unreadable file, invalid YAML syntax)
 
 ## YamlServiceArgument Standard
 

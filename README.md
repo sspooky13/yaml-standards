@@ -77,8 +77,8 @@ Now, file watcher check your YAML files by config file and notify you if they ha
 **If you think your checker/fixer can be helpful for others, you can create pull request with your code to make it available to everyone :)**
 
 ## Exit codes
-Exit code is built using following bit flags:
+Exit code is the highest code of all checked files:
 
-    0 OK.
-    1 Some file has invalid syntax.
-    2 General error (file is not readable, error with parse yaml file).
+    0 All files respect standards (or were fixed).
+    1 Some file does not respect standards.
+    2 General error (file is not readable, invalid YAML syntax).

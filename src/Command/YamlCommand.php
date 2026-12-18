@@ -43,6 +43,31 @@ class YamlCommand extends Command
         $this
             ->setName(self::COMMAND_NAME) // set command name for symfony/console lower version as 3.4
             ->setDescription('Check yaml files respect standards')
+            ->setHelp(<<<'HELP'
+                The <info>%command.name%</info> command checks YAML files against standards defined in a config file and optionally fixes them.
+
+                Check files using <comment>./yaml-standards.yaml</comment> in the current directory:
+                  <info>%command.full_name%</info>
+
+                Use a config file from a different location:
+                  <info>%command.full_name% ./path/to/configFile.yaml</info>
+
+                Fix problems automatically (only standards with a fixer):
+                  <info>%command.full_name% --fix</info>
+
+                In CI, disable the progress bar for a readable log:
+                  <info>%command.full_name% --no-progress-bar</info>
+
+                The config file defines which files to check, which to exclude and which standards to apply.
+                Copy <comment>vendor/sspooky13/yaml-standards/example/yaml-standards.yaml</comment> as a starting point.
+
+                Exit codes:
+                  <info>0</info> All files respect standards (or were fixed).
+                  <info>1</info> Some file does not respect standards.
+                  <info>2</info> General error (file is not readable, invalid YAML syntax).
+
+                Documentation and list of standards: <comment>https://github.com/sspooky13/yaml-standards</comment>
+                HELP)
             ->addArgument(self::ARGUMENT_PATH_TO_CONFIG_FILE, InputArgument::OPTIONAL, 'Path to configuration file. By default configuration file is looking in root directory', './yaml-standards.yaml')
             ->addOption(self::OPTION_FIX, null, InputOption::VALUE_NONE, 'Automatically fix problems')
             ->addOption(self::OPTION_PATH_TO_CACHE_DIR, null, InputOption::VALUE_REQUIRED, 'Custom path to cache dir', sys_get_temp_dir() . '/')
