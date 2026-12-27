@@ -4,10 +4,48 @@ declare(strict_types=1);
 
 namespace YamlStandards\Command\Service;
 
+use ErrorException;
 use PHPUnit\Framework\TestCase;
 
 class FilesPathServiceTest extends TestCase
 {
+    public function testFailedGlobDoesNotInterruptOtherPatterns(): void
+    {
+        $file = './tests/Command/resource/symfony-service.yml';
+        $pattern = str_repeat('a', PHP_MAXPATHLEN) . '/*.yml';
+
+        // Both the file and directory patterns exceed the glob length limit.
+        set_error_handler(static function (int $severity, string $message): bool {
+            if (str_starts_with($message, 'glob():')) {
+                return true;
+            }
+
+            throw new ErrorException($message, 0, $severity);
+        });
+
+        try {
+            $files = FilesPathService::getPathToFiles([$pattern, $file]);
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertSame([$file], $files);
+    }
+
+    public function testRecursiveMatchesKeepFirstOccurrenceInPatternOrder(): void
+    {
+        $dir = './tests/Command/resource/yamlFiles/sorted';
+        $file = $dir . '/config/symfony-security.yml';
+
+        $files = FilesPathService::getPathToFiles([$file, $dir . '/symfony-*.yml', $file]);
+
+        $this->assertSame($file, $files[0]);
+        $this->assertCount(4, $files);
+        $this->assertContains($dir . '/config/symfony-config.yml', $files);
+        $this->assertContains($dir . '/route/symfony-route.yml', $files);
+        $this->assertContains($dir . '/service/symfony-service.yml', $files);
+    }
+
     public function testFindAllYamlFilesInDirs(): void
     {
         $pathToDirs = [

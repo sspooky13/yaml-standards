@@ -35,13 +35,25 @@ class FilesPathService
      */
     private static function globRecursive(string $pattern): array
     {
-        $pathNames = glob($pattern, (defined('GLOB_BRACE') ? GLOB_BRACE : 0));
+        $pathNames = self::globPaths($pattern, defined('GLOB_BRACE') ? GLOB_BRACE : 0);
         $files = array_filter($pathNames, 'is_file');
 
-        foreach (glob(dirname($pattern) . '/*', GLOB_ONLYDIR | GLOB_NOSORT) as $dir) {
+        foreach (self::globPaths(dirname($pattern) . '/*', GLOB_ONLYDIR | GLOB_NOSORT) as $dir) {
             $files = array_merge($files, self::globRecursive($dir . '/' . basename($pattern)));
         }
 
         return $files;
+    }
+
+    /**
+     * @param string $pattern
+     * @param int $flags
+     * @return string[]
+     */
+    private static function globPaths(string $pattern, int $flags): array
+    {
+        $paths = glob($pattern, $flags);
+
+        return $paths === false ? [] : $paths;
     }
 }
