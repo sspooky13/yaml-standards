@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace YamlStandards\Command\Service;
 
-use ErrorException;
 use PHPUnit\Framework\TestCase;
 
 class FilesPathServiceTest extends TestCase
@@ -16,11 +15,11 @@ class FilesPathServiceTest extends TestCase
 
         // Both the file and directory patterns exceed the glob length limit.
         set_error_handler(static function (int $severity, string $message): bool {
-            if (str_starts_with($message, 'glob():')) {
+            if ($severity === E_WARNING && str_starts_with($message, 'glob():')) {
                 return true;
             }
 
-            throw new ErrorException($message, 0, $severity);
+            self::fail($message);
         });
 
         try {
