@@ -81,4 +81,4 @@ Exit code is the highest code of all checked files:
 
     0 All files respect standards (or were fixed).
     1 Some file does not respect standards.
-    2 General error (file is not readable, invalid YAML syntax).
+    2 General error (file is not readable, invalid YAML syntax, no file found for path from `pathsToCheck`).

@@ -34,6 +34,8 @@ class FilesPathService
     }
 
     /**
+     * Searches also in all subdirectories, e.g. `config/*.yaml` finds `config/foo.yaml` and `config/packages/bar.yaml`
+     *
      * @param string $pattern
      * @return string[]
      * @see https://www.php.net/manual/en/function.glob.php#106595

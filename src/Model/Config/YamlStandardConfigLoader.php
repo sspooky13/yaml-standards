@@ -40,11 +40,23 @@ class YamlStandardConfigLoader
         $yamlStandardConfigsSingleData = [];
 
         foreach ($outputConfigs as $outputConfig) {
-            $pathToFiles = FilesPathService::getPathToFiles($outputConfig[YamlStandardConfigDefinition::CONFIG_PATHS_TO_CHECK]);
+            $pathToFiles = [[]];
+            $pathsWithoutFiles = [];
+
+            foreach ($outputConfig[YamlStandardConfigDefinition::CONFIG_PATHS_TO_CHECK] as $pathToCheck) {
+                $pathToFilesByPath = FilesPathService::getPathToFiles([$pathToCheck]);
+                $pathToFiles[] = $pathToFilesByPath;
+
+                if ($pathToFilesByPath === []) {
+                    $pathsWithoutFiles[] = $pathToCheck;
+                }
+            }
+
+            $pathToFiles = array_unique(array_merge(...$pathToFiles));
             $pathToExcludedFiles = FilesPathService::getPathToFiles($outputConfig[YamlStandardConfigDefinition::CONFIG_EXCLUDED_PATHS]);
             $standardConfigs = $this->createStandardsConfig($outputConfig[YamlStandardConfigDefinition::CONFIG_CHECKERS]);
 
-            $yamlStandardConfigsSingleData[] = new YamlStandardConfigSingleData($pathToFiles, $pathToExcludedFiles, $standardConfigs);
+            $yamlStandardConfigsSingleData[] = new YamlStandardConfigSingleData($pathToFiles, $pathToExcludedFiles, $standardConfigs, $pathsWithoutFiles);
         }
 
         return new YamlStandardConfigTotalData($yamlStandardConfigsSingleData);

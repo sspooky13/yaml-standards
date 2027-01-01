@@ -145,6 +145,21 @@ class YamlCommandTest extends TestCase
         $this->assertEquals(0, $checkExitCode);
     }
 
+    public function testPathToCheckWithoutFilesIsReportedAndOtherFilesAreChecked(): void
+    {
+        $command = $this->createCommandTester();
+        $commandExitCode = $command->execute([
+            YamlCommand::ARGUMENT_PATH_TO_CONFIG_FILE => __DIR__ . '/resource/yaml-standards-path-without-files.yaml',
+            '--' . YamlCommand::OPTION_DISABLE_CACHE => true,
+        ]);
+        $output = $command->getDisplay();
+
+        $this->assertEquals(2, $commandExitCode);
+        $this->assertSame(1, substr_count($output, 'No file was found for this path.'));
+        $this->assertStringContainsString('FILE: tests/Command/resource/yamlFiles/notExisting/*.yml', $output);
+        $this->assertStringContainsString('FILE: tests/Command/resource/yamlFiles/unSorted/route/symfony-route.yml', $output);
+    }
+
     /**
      * @return \Symfony\Component\Console\Tester\CommandTester
      */
