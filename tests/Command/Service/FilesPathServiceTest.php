@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace YamlStandards\Command\Service;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class FilesPathServiceTest extends TestCase
@@ -70,6 +71,71 @@ class FilesPathServiceTest extends TestCase
         $yamlFiles = FilesPathService::getPathToFiles($pathToFiles);
 
         $this->assertCount(2, $yamlFiles);
+    }
+
+    /**
+     * @param string $patternWithBraces
+     * @param string[] $patternsWithoutBraces
+     */
+    #[DataProvider('getPatternsWithBraces')]
+    public function testPatternWithBracesFindsSameFilesAsPatternsWithoutBraces(
+        string $patternWithBraces,
+        array $patternsWithoutBraces,
+    ): void {
+        $files = FilesPathService::getPathToFiles([$patternWithBraces]);
+        $expectedFiles = FilesPathService::getPathToFiles($patternsWithoutBraces);
+
+        $this->assertNotEmpty($expectedFiles);
+        $this->assertEqualsCanonicalizing($expectedFiles, $files);
+    }
+
+    /**
+     * @return array<string, array{string, string[]}>
+     */
+    public static function getPatternsWithBraces(): array
+    {
+        $dir = __DIR__ . '/../resource';
+
+        return [
+            'file suffix' => [
+                $dir . '/otherFiles/*.{js,json}',
+                [
+                    $dir . '/otherFiles/*.js',
+                    $dir . '/otherFiles/*.json',
+                ],
+            ],
+            'directory, files in subdirectories are found too' => [
+                $dir . '/{yamlFiles,otherFiles}/*.yml',
+                [
+                    $dir . '/yamlFiles/*.yml',
+                    $dir . '/otherFiles/*.yml',
+                ],
+            ],
+            'more braces' => [
+                $dir . '/yamlFiles/{sorted,unSorted}/{config,route}/*.yml',
+                [
+                    $dir . '/yamlFiles/sorted/config/*.yml',
+                    $dir . '/yamlFiles/sorted/route/*.yml',
+                    $dir . '/yamlFiles/unSorted/config/*.yml',
+                    $dir . '/yamlFiles/unSorted/route/*.yml',
+                ],
+            ],
+            'nested braces' => [
+                $dir . '/{otherFiles/*.js,yamlFiles/{sorted,unSorted}/config/*.yml}',
+                [
+                    $dir . '/otherFiles/*.js',
+                    $dir . '/yamlFiles/sorted/config/*.yml',
+                    $dir . '/yamlFiles/unSorted/config/*.yml',
+                ],
+            ],
+            'empty alternative' => [
+                $dir . '/otherFiles/*.js{,on}',
+                [
+                    $dir . '/otherFiles/*.js',
+                    $dir . '/otherFiles/*.json',
+                ],
+            ],
+        ];
     }
 
     /**

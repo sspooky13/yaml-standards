@@ -15,6 +15,10 @@
 - [#93] dropped support Symfony 4, Symfony 5.3 and lower, Symfony 6.3 and lower and Symfony 7.3 and lower, only LTS versions 5.4 and 6.4 and versions 7.4 and 8 are supported
 - [#93] dropped support sebastian/diff version 3
 
+### Fixed
+- [#85] fixed braces in paths (e.g. `path/to/*.{yml,yaml}`) not working on systems without `GLOB_BRACE` (e.g. Alpine Linux), config now works same on every system
+- [#85] fixed files in subdirectories not being found when directory in path is defined by braces, e.g. `{foo,bar}/*.yaml`
+
 ## [9.3.0]
 ### Added
 - [#49] create new standard: YamlServiceArgument
@@ -322,6 +326,7 @@ patchesJson6902:
 [#88]: https://github.com/sspooky13/yaml-standards/issues/88
 [#87]: https://github.com/sspooky13/yaml-standards/issues/87
 [#86]: https://github.com/sspooky13/yaml-standards/issues/86
+[#85]: https://github.com/sspooky13/yaml-standards/issues/85
 [#84]: https://github.com/sspooky13/yaml-standards/pull/84
 [#83]: https://github.com/sspooky13/yaml-standards/issues/83
 [#80]: https://github.com/sspooky13/yaml-standards/pull/80

@@ -6,6 +6,9 @@ namespace YamlStandards\Command\Service;
 
 class FilesPathService
 {
+    // empty `{}` and escaped `\{foo\}` are not matched
+    private const REGEX_INNERMOST_BRACES = '/^(.*)\{([^{}]*[^{}\\\\])\}(.*)$/';
+
     /**
      * @param string[] $patterns
      * @return string[]
@@ -18,7 +21,9 @@ class FilesPathService
             if (is_file($pattern)) {
                 $pathToFiles[] = [$pattern];
             } else {
-                $pathToFiles[] = self::globRecursive($pattern);
+                foreach (self::expandPatternByBraces($pattern) as $expandedPattern) {
+                    $pathToFiles[] = self::globRecursive($expandedPattern);
+                }
             }
         }
 
@@ -35,7 +40,7 @@ class FilesPathService
      */
     private static function globRecursive(string $pattern): array
     {
-        $pathNames = glob($pattern, (defined('GLOB_BRACE') ? GLOB_BRACE : 0));
+        $pathNames = glob($pattern);
         $files = array_filter($pathNames, 'is_file');
 
         foreach (glob(dirname($pattern) . '/*', GLOB_ONLYDIR | GLOB_NOSORT) as $dir) {
@@ -43,5 +48,28 @@ class FilesPathService
         }
 
         return $files;
+    }
+
+    /**
+     * Creates separate pattern for every alternative in braces, e.g. `{foo,bar}/*.yaml` => `foo/*.yaml`, `bar/*.yaml`
+     * It replaces GLOB_BRACE flag of glob(), which is not available on every system (e.g. Alpine Linux)
+     *
+     * @param string $pattern
+     * @return string[]
+     */
+    private static function expandPatternByBraces(string $pattern): array
+    {
+        if (preg_match(self::REGEX_INNERMOST_BRACES, $pattern, $matches) !== 1) {
+            return [$pattern];
+        }
+
+        [, $before, $alternatives, $after] = $matches;
+        $patterns = [[]];
+
+        foreach (explode(',', $alternatives) as $alternative) {
+            $patterns[] = self::expandPatternByBraces($before . $alternative . $after);
+        }
+
+        return array_values(array_unique(array_merge(...$patterns))); // nested braces generate same pattern more times
     }
 }
