@@ -3,6 +3,7 @@
 ## [Unreleased]
 ### Added
 - added support for sebastian/diff version 8 and 9
+- [#87] CI: add tests with every supported version of sebastian/diff
 
 ### Changed
 - diff output of standards shows line numbers in hunk header, e.g. `@@ -3,4 +3,4 @@` instead of `@@ @@`
@@ -319,6 +320,7 @@ patchesJson6902:
 [#90]: https://github.com/sspooky13/yaml-standards/issues/90
 [#89]: https://github.com/sspooky13/yaml-standards/issues/89
 [#88]: https://github.com/sspooky13/yaml-standards/issues/88
+[#87]: https://github.com/sspooky13/yaml-standards/issues/87
 [#86]: https://github.com/sspooky13/yaml-standards/issues/86
 [#84]: https://github.com/sspooky13/yaml-standards/pull/84
 [#83]: https://github.com/sspooky13/yaml-standards/issues/83

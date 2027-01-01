@@ -122,3 +122,53 @@ jobs:
 
             -   name: Run tests
                 run: vendor/bin/phpunit --colors=always --testsuite Unit
+    run-tests-with-every-sebastian-diff:
+        name: Run only tests on PHP ${{ matrix.php }} with sebastian/diff ${{ matrix.sebastian-diff }} and ${{ matrix.deps-level }} dependency level
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                php: [ '8.5' ]
+                deps-level: [ 'lowest', 'highest' ]
+                sebastian-diff: [ '^4.0', '^5.0', '^6.0', '^7.0', '^8.0', '^9.0' ]
+        steps:
+            -   uses: actions/checkout@v7
+
+            # PHPUnit from composer allows only its own version of sebastian/diff, PHPUnit in PHAR has its dependencies bundled in separate namespace
+            -   name: Setup PHP ${{ matrix.php }}, composer and PHPUnit
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: ${{ matrix.php }}
+                    coverage: none # disable xdebug, pcov
+                    tools: composer:v2, phpunit:12.5
+                env:
+                    GITHUB_TOKEN: ${{ github.token }} # PHPUnit version is searched by GitHub API, which has low limit without token
+
+            -   name: Remove all dev-dependencies
+                run: composer config --unset require-dev
+
+            -   name: Require sebastian/diff at version ${{ matrix.sebastian-diff }}
+                run: composer require --no-update "sebastian/diff:${{ matrix.sebastian-diff }}"
+
+            -   name: Set composer cache directory
+                id: composer-cache
+                shell: bash
+                run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+            -   name: Cache composer
+                uses: actions/cache@v6
+                with:
+                    path: ${{ steps.composer-cache.outputs.dir }}
+                    key: job-sebastian-diff-${{ matrix.php }}-${{ matrix.deps-level }}-${{ matrix.sebastian-diff }}-composer-${{ hashFiles('**/composer.json') }}
+                    restore-keys: job-sebastian-diff-${{ matrix.php }}-${{ matrix.deps-level }}-${{ matrix.sebastian-diff }}-composer-
+
+            -   name: Install lowest dependencies
+                if: ${{ matrix.deps-level == 'lowest' }}
+                run: composer update --prefer-lowest
+
+            -   name: Install highest dependencies
+                if: ${{ matrix.deps-level == 'highest' }}
+                run: composer update
+
+            -   name: Run tests
+                run: phpunit --colors=always --testsuite Unit
