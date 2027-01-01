@@ -64,7 +64,7 @@ class YamlCommand extends Command
                 Exit codes:
                   <info>0</info> All files respect standards (or were fixed).
                   <info>1</info> Some file does not respect standards.
-                  <info>2</info> General error (file is not readable, invalid YAML syntax).
+                  <info>2</info> General error (file is not readable, invalid YAML syntax, no file found for path from <comment>pathsToCheck</comment>).
 
                 Documentation and list of standards: <comment>https://github.com/sspooky13/yaml-standards</comment>
                 HELP)
@@ -97,6 +97,10 @@ class YamlCommand extends Command
         foreach ($yamlStandardConfigTotalData->getYamlStandardConfigsSingleData() as $configNumber => $yamlStandardConfigSingleData) {
             // config number 0 is reserved for config file
             ++$configNumber;
+
+            foreach ($yamlStandardConfigSingleData->getPathsWithoutFiles() as $pathWithoutFiles) {
+                $results[] = [new Result($pathWithoutFiles, Result::RESULT_CODE_GENERAL_ERROR, 'No file was found for this path.')];
+            }
 
             $filesToCache = [];
             $cachedPathToFiles = $cache->getCachedPathToFiles($yamlStandardConfigSingleData->getPathToFiles(), $configNumber, $pathToCacheDir);

@@ -10,11 +10,13 @@ class YamlStandardConfigSingleData
      * @param string[] $pathToFiles
      * @param string[] $pathToExcludedFiles
      * @param \YamlStandards\Model\Config\YamlStandardConfigSingleStandardData[] $yamlStandardConfigsSingleStandardData
+     * @param string[] $pathsWithoutFiles
      */
     public function __construct(
         private array $pathToFiles,
         private array $pathToExcludedFiles,
         private array $yamlStandardConfigsSingleStandardData,
+        private array $pathsWithoutFiles,
     ) {
     }
 
@@ -40,5 +42,13 @@ class YamlStandardConfigSingleData
     public function getYamlStandardConfigsSingleStandardData(): array
     {
         return $this->yamlStandardConfigsSingleStandardData;
+    }
+
+    /**
+     * @return string[]
+     */
+    public function getPathsWithoutFiles(): array
+    {
+        return $this->pathsWithoutFiles;
     }
 }

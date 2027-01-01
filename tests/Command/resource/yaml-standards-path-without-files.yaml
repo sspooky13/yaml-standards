@@ -1,0 +1,10 @@
+-   pathsToCheck:
+        - tests/Command/resource/yamlFiles/notExisting/*.yml
+        - tests/Command/resource/yamlFiles/sorted/config/*.{yml,notExisting}
+        - tests/Command/resource/yamlFiles/unSorted/route/*.yml
+    excludedPaths:
+        - tests/Command/resource/yamlFiles/notExistingExcluded/*.yml
+    checkers:
+        -   pathToChecker: YamlStandards\Model\YamlAlphabetical\YamlAlphabeticalChecker
+            parameters:
+                { depth: 4 }

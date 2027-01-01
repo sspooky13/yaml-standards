@@ -9,6 +9,7 @@
 - diff output of standards shows line numbers in hunk header, e.g. `@@ -3,4 +3,4 @@` instead of `@@ @@`
 - [#92] updated dev dependencies (PHPUnit 12/13, PHPStan 2, Phing 3, Shopsys coding standards 18 with ECS config in `ecs.php`), Thanks to [@bnowak] for start
 - CI: build on PHP 8.3, 8.4, 8.5 and Symfony 5.4, 6.4, 7.4, 8
+- [#54] path from `pathsToCheck` for which no file was found is reported as error with exit code 2, so typo in path is not silently ignored
 
 ### Removed
 - [#93] dropped support PHP 8.2 and lower
@@ -18,6 +19,7 @@
 ### Fixed
 - [#85] fixed braces in paths (e.g. `path/to/*.{yml,yaml}`) not working on systems without `GLOB_BRACE` (e.g. Alpine Linux), config now works same on every system
 - [#85] fixed files in subdirectories not being found when directory in path is defined by braces, e.g. `{foo,bar}/*.yaml`
+- [#54] fixed application crash when searching of files by path fails, e.g. path is too long, Thanks to [@gh-solve-agent]
 
 ## [9.3.0]
 ### Added
@@ -306,6 +308,7 @@ patchesJson6902:
 - create base command to check yaml sort
 - create `--diff` mode
 
+[@gh-solve-agent]: https://github.com/gh-solve-agent
 [@bnowak]: https://github.com/bnowak
 [@p-golovin]: https://github.com/p-golovin
 [@TomasLudvik]: https://github.com/TomasLudvik
@@ -342,6 +345,7 @@ patchesJson6902:
 [#69]: https://github.com/sspooky13/yaml-standards/issues/69
 [#64]: https://github.com/sspooky13/yaml-standards/issues/64
 [#55]: https://github.com/sspooky13/yaml-standards/issues/55
+[#54]: https://github.com/sspooky13/yaml-standards/issues/54
 [#49]: https://github.com/sspooky13/yaml-standards/issues/49
 [#46]: https://github.com/sspooky13/yaml-standards/issues/46
 [#35]: https://github.com/sspooky13/yaml-standards/pull/35
